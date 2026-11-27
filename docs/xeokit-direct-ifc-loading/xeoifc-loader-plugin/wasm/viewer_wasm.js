@@ -98,6 +98,21 @@ export class Viewer {
         return ret;
     }
     /**
+     * Add the elements of a pack to the model of `anchor` as elements of their own (elements created in the document
+     * after the load): picked, hovered and selected like the loaded ones, and unloaded with the model. The pack is
+     * centred like the model, without a placement. Returns their handles, in pack order. Throws before any change.
+     * @param {Uint8Array} data
+     * @param {number} anchor
+     * @returns {Uint32Array}
+     */
+    add_model_elements(data, anchor) {
+        const ret = wasm.viewer_add_model_elements(this.__wbg_ptr, data, anchor);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return takeFromExternrefTable0(ret[0]);
+    }
+    /**
      * Add another packed scene to the current render view.
      * @param {Uint8Array} data
      * @returns {Uint32Array}
@@ -2179,6 +2194,25 @@ export function worker_pack_usd(pack, tree, format) {
 }
 
 /**
+ * VTK XML PolyData (`.vtp`) of the pack for ParaView: the scene of the USD export, written by xeo-gltf `vtk` (Z up, map
+ * coordinates, element / type / storey cell data).
+ * @param {Uint8Array} pack
+ * @param {string | null} [tree]
+ * @returns {Uint8Array}
+ */
+export function worker_pack_vtk(pack, tree) {
+    var ptr0 = isLikeNone(tree) ? 0 : passStringToWasm0(tree, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    var len0 = WASM_VECTOR_LEN;
+    const ret = wasm.worker_pack_vtk(pack, ptr0, len0);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v2 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v2;
+}
+
+/**
  * Lazily decode property sets belonging to one element (or spatial node).
  * @param {number} source_id
  * @param {number} entity_id
@@ -3722,17 +3756,17 @@ function __wbg_get_imports() {
             arg0.writeBuffer(arg1, arg2, getArrayU8FromWasm0(arg3, arg4), arg5, arg6);
         }, arguments); },
         __wbindgen_cast_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 468, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 472, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue______true_);
             return ret;
         },
         __wbindgen_cast_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 505, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 509, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue__core_9b3796e30d99ddb7___result__Result_____wasm_bindgen_e5b56900f987f3b9___JsError___true_);
             return ret;
         },
         __wbindgen_cast_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUUncapturedErrorEvent")], shim_idx: 468, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUUncapturedErrorEvent")], shim_idx: 472, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue______true__2);
             return ret;
         },

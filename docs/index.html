@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>xeoIFC Web</title>
     <link rel="icon" type="image/svg+xml" href="./xeokit-icon.svg?v=2" />
-    <script type="module" crossorigin src="./assets/main-rmuV66Xf.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/viewer_wasm-DGvSVJSa.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CI9AWKaD.css">
+    <script type="module" crossorigin src="./assets/main-0r_lQ3_1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/viewer_wasm-CEx_SWrE.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-C-0blhjp.css">
   </head>
   <body>
     <div id="open-menu" role="menu" aria-label="Open file" hidden>
@@ -64,7 +64,7 @@
           <div id="export-settings-panel" role="dialog" aria-labelledby="export-settings-title" hidden>
             <button id="export-settings-close" class="panel-close" type="button" aria-label="Close export settings"></button>
             <h2 id="export-settings-title">Export settings</h2>
-            <label><span>Format</span><select id="export-format"><option value="ifc">IFC (.ifc)</option><option value="glb">glTF binary (.glb)</option><option value="xkt">xeokit (.xkt)</option><option value="usdz">OpenUSD package (.usdz)</option><option value="usdc">OpenUSD binary (.usdc)</option><option value="usda">OpenUSD text (.usda)</option><option value="slpk">I3S scene layer (.slpk)</option></select></label>
+            <label><span>Format</span><select id="export-format"><option value="ifc">IFC (.ifc)</option><option value="glb">glTF binary (.glb)</option><option value="xkt">xeokit (.xkt)</option><option value="usdz">OpenUSD package (.usdz)</option><option value="usdc">OpenUSD binary (.usdc)</option><option value="usda">OpenUSD text (.usda)</option><option value="vtp">VTK / ParaView (.vtp)</option><option value="slpk">I3S scene layer (.slpk)</option></select></label>
             <label><span>Export file name</span><input id="setting-export-file-name" type="text" autocomplete="off" spellcheck="false" disabled /></label>
             <label id="export-separate-row" title="Edited models are not merged into one file, but written to separate IFC files instead."><span>Keep IFC files separate</span><input id="export-separate" type="checkbox" /></label>
             <p id="export-separate-hint" hidden>Separate files use the original model names, with numbered suffixes for duplicates.</p>
@@ -101,6 +101,11 @@
               <svg viewBox="0 0 24 14" aria-hidden="true">
                 <rect x="1.5" y="3.5" width="21" height="7" rx="1.5" />
                 <path d="M5 3.5v3M8.5 3.5v2M12 3.5v3M15.5 3.5v2M19 3.5v3" />
+              </svg>
+            </button>
+            <button id="edit-button" class="tool-icon" type="button" title="Edit the selected object (E)" aria-label="Edit the selected object" aria-pressed="false" aria-controls="edit-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3.5 20.5l1.2-5.2L16 4l4 4L8.7 19.3zM13.5 6.5l4 4" />
               </svg>
             </button>
             <button id="storey-shift-button" class="tool-icon" type="button" title="Storey shift" aria-label="Storey shift" aria-haspopup="dialog" aria-expanded="false" aria-controls="storey-shift-panel">
@@ -213,6 +218,15 @@
                   </button>
                 </div>
                 <div class="lab-tool-row">
+                  <span id="structure-description" class="lab-tool-description">Analyse the structure</span>
+                  <button id="structure-button" class="tool-icon" aria-describedby="structure-description" type="button" title="Structural design: finds the load-bearing elements, takes the loads down to the foundations and checks every element" aria-label="Structural design" aria-expanded="false" aria-controls="structure-panel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3.5 9.5h17M6 9.5v11M18 9.5v11M3.5 20.5h5M15.5 20.5h5" />
+                      <path class="structure-icon-load" d="M5 3.5h14M7 3.5v3.5M12 3.5v3.5M17 3.5v3.5" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="lab-tool-row">
                   <span id="outer-shape-description" class="lab-tool-description">Extract outer shape</span>
                   <button id="outer-shape-button" class="tool-icon" aria-describedby="outer-shape-description" type="button" title="Outer shape test: runs the converter's extractOuterShape on checked models and shows the triangles it keeps" aria-label="Outer shape test" aria-expanded="false" aria-controls="outer-shape-panel">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -269,6 +283,7 @@
             <button id="selection-show-all" type="button" role="menuitem">Show all</button>
           </div>
           <div id="model-details-dock">
+            <label id="vtk-array-row" hidden>Colour by <select id="vtk-array"></select></label>
             <button id="model-details-link" type="button" aria-expanded="false" aria-controls="viewer-status-bar">Model details &gt;&gt;</button>
             <div id="viewer-status-bar" aria-live="polite" hidden>
               <span id="status">Ready</span>
@@ -422,6 +437,22 @@
             <ul id="view-list"></ul>
           </div>
           <svg id="measure-overlay" aria-hidden="true"></svg>
+          <svg id="structure-overlay" aria-hidden="true"></svg>
+          <svg id="edit-overlay" aria-hidden="true"></svg>
+          <div id="edit-panel" role="toolbar" aria-label="Edit geometry" hidden>
+            <strong>Edit</strong>
+            <span id="edit-tools" role="group" aria-label="Edit and draw tools">
+              <button type="button" data-edit-tool="select" aria-pressed="true" title="Pick handles of the selected object and sketch faces">Select</button>
+              <button type="button" data-edit-tool="line" aria-pressed="false" title="Draw a line: two clicks">Line</button>
+              <button type="button" data-edit-tool="polygon" aria-pressed="false" title="Draw a polygon corner by corner: closed, it becomes a face">Polygon</button>
+              <button type="button" data-edit-tool="arc" aria-pressed="false" title="Draw an arc: start, end, a point on it">Arc</button>
+            </span>
+            <span id="edit-hint"></span>
+            <button id="edit-undo" type="button" title="Undo the last edit (Ctrl+Z)" disabled>Undo</button>
+            <button id="edit-redo" type="button" title="Redo (Ctrl+Y)" disabled>Redo</button>
+            <button id="edit-close" class="panel-close" type="button" aria-label="Close edit"></button>
+          </div>
+          <div id="edit-inputs" hidden></div>
           <div id="measure-panel" role="dialog" aria-labelledby="measure-title" hidden>
             <button id="measure-close" class="panel-close" type="button" aria-label="Close measure"></button>
             <h2 id="measure-title">Measure</h2>
@@ -577,6 +608,67 @@
             <div id="heat-plot">
               <div id="heat-legend"></div>
               <canvas id="heat-graph" aria-label="Heat flow graph"></canvas>
+            </div>
+          </div>
+          <div id="structure-panel" role="region" aria-labelledby="structure-title" hidden>
+            <button id="structure-close" class="panel-close" type="button" aria-label="Close the structural design"></button>
+            <div id="structure-side">
+              <h2 id="structure-title">Structural design</h2>
+              <div class="structure-inputs">
+                <label title="Use of the floors: sets the imposed load (EN 1991-1-1)">Use <select id="structure-use">
+                  <option value="2">Residential</option>
+                  <option value="3">Office</option>
+                  <option value="4">Assembly</option>
+                  <option value="5">Retail</option>
+                  <option value="7.5">Storage</option>
+                  <option value="custom">Custom</option>
+                </select></label>
+                <label title="Imposed load on floors">Floors <input id="structure-imposed" type="number" min="0" max="50" step="0.5" value="2" /> kN/m2</label>
+                <label title="Finishes and partitions, on every floor and roof">Finishes <input id="structure-finishes" type="number" min="0" max="20" step="0.1" value="1.5" /> kN/m2</label>
+                <label title="Snow or maintenance load on slabs with no floor above">Open sky <input id="structure-roof" type="number" min="0" max="20" step="0.1" value="1" /> kN/m2</label>
+                <label title="Allowable soil pressure under foundations">Soil <input id="structure-soil" type="number" min="20" max="2000" step="10" value="200" /> kPa</label>
+                <label title="Concrete without a grade in its material name">Concrete <select id="structure-concrete">
+                  <option value="20">C20/25</option>
+                  <option value="25" selected>C25/30</option>
+                  <option value="30">C30/37</option>
+                  <option value="35">C35/45</option>
+                  <option value="40">C40/50</option>
+                  <option value="50">C50/60</option>
+                </select></label>
+                <label title="Steel without a grade in its material name">Steel <select id="structure-steel">
+                  <option value="235" selected>S235</option>
+                  <option value="275">S275</option>
+                  <option value="355">S355</option>
+                </select></label>
+                <label title="The LoadBearing property of the model. Automatic: used as long as the loads then find their way to the ground.">Bearing <select id="structure-flags">
+                  <option value="auto" selected>Automatic</option>
+                  <option value="use">As flagged</option>
+                  <option value="ignore">Every wall</option>
+                </select></label>
+              </div>
+              <div class="structure-actions">
+                <button id="structure-run" class="panel-primary" type="button" title="Read the visible model again and run every step">Run again</button>
+                <span id="structure-status" class="section-hint" aria-live="polite"></span>
+              </div>
+              <ol id="structure-steps"></ol>
+            </div>
+            <div id="structure-results">
+              <div class="structure-toolbar">
+                <select id="structure-mode" aria-label="Colour by" title="Colour by">
+                  <option value="utilisation">Utilisation</option>
+                  <option value="load">Design load</option>
+                  <option value="role">Structural role</option>
+                </select>
+                <div id="structure-legend" class="heat-scale"></div>
+                <label title="Loads G + Q where the structure meets the ground"><input id="structure-reactions" type="checkbox" checked /> Reactions</label>
+                <button id="structure-csv" class="panel-secondary" type="button" disabled title="One row per structural element with its loads, checks and notes">Report CSV</button>
+                <button id="structure-bcf" class="panel-secondary" type="button" disabled title="One BCF topic per element over 100 %, with a viewpoint and a snapshot">Add to BCF</button>
+              </div>
+              <div class="structure-table"><table aria-label="Structural elements">
+                <thead><tr><th>Element</th><th>Utilisation</th><th>Governing check</th><th>Design load (kN)</th><th>Role</th><th>Material</th><th>Section</th><th>Storey</th></tr></thead>
+                <tbody id="structure-rows"></tbody>
+              </table></div>
+              <div id="structure-detail" aria-live="polite"></div>
             </div>
           </div>
           <div id="outer-shape-panel" role="region" aria-labelledby="outer-shape-title" hidden>

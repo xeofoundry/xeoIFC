@@ -24,7 +24,7 @@ const Z_UP_TO_Y_UP = math.mat4([1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1]
 
 /**
  * {@link Viewer} plugin that loads IFC (.ifc, .ifczip) and STEP CAD (.stp, .step) files directly, using the xeoIFC
- * WebAssembly engine in a Web Worker. No conversion step and no server are involved.
+ * WebAssembly engine in a Web Worker. There are no XKT or glTF files to prepare, and no server is involved.
  *
  * ````javascript
  * import {Viewer} from "@xeokit/xeokit-sdk";
