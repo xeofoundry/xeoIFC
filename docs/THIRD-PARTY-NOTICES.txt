@@ -222,8 +222,23 @@ zerotrie 0.2.5 - Unicode-3.0 - https://github.com/unicode-org/icu4x
 zerovec 0.11.8 - Unicode-3.0 - https://github.com/unicode-org/icu4x
 zmij 1.0.23 - MIT - https://github.com/dtolnay/zmij
 
-Published without a licence file; the SPDX expression above applies:
-boa_ast 0.22.0, boa_engine 0.22.0, boa_gc 0.22.0, boa_interner 0.22.0, boa_parser 0.22.0, boa_string 0.22.0, gpu-descriptor 0.3.2, gpu-descriptor-types 0.2.0, hexf-parse 0.2.1, i_key_sort 0.10.3, i_overlay 4.5.2, profiling 1.0.18, small_btree 0.1.0, spirv 0.4.0+sdk-1.4.341.0, tag_ptr 0.1.0
+Published without a licence file; the SPDX expression above applies, with the licence text below and the
+copyright holders named in the crate (Cargo.toml authors):
+  boa_ast 0.22.0 - Copyright (c) boa-dev
+  boa_engine 0.22.0 - Copyright (c) boa-dev
+  boa_gc 0.22.0 - Copyright (c) boa-dev
+  boa_interner 0.22.0 - Copyright (c) boa-dev
+  boa_parser 0.22.0 - Copyright (c) boa-dev
+  boa_string 0.22.0 - Copyright (c) boa-dev
+  gpu-descriptor 0.3.2 - Copyright (c) Zakarum
+  gpu-descriptor-types 0.2.0 - Copyright (c) Zakarum
+  hexf-parse 0.2.1 - Copyright (c) Kang Seonghoon
+  i_key_sort 0.10.3 - Copyright (c) Nail Sharipov
+  i_overlay 4.5.2 - Copyright (c) Nail Sharipov
+  profiling 1.0.18 - Copyright (c) Philip Degarmo
+  small_btree 0.1.0 - Copyright (c) boa-dev
+  spirv 0.4.0+sdk-1.4.341.0 - Copyright (c) Lei Zhang
+  tag_ptr 0.1.0 - Copyright (c) boa-dev
 
 ------------------------------------------------------------------------------
 LICENCE TEXTS
