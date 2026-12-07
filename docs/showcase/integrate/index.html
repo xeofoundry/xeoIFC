@@ -113,52 +113,52 @@
         <div class="recipe">
             <h3>Browser, about 150 lines</h3>
             <p>One canvas, a streamed load in a worker, orbit, zoom, pick and properties.</p>
-            <p><a href="../../minimal.html?model=Duplex.ifc">Open it</a></p>
+            <p><a href="https://xeofoundry.github.io/xeoIFC-apps/minimal.html?model=Duplex.ifc">Open it</a></p>
         </div>
         <div class="recipe">
             <h3>Browser, complete viewer</h3>
             <p>xeoIFC Web: tree, properties, sections, measuring, BCF, IDS, clash, terrain, export.</p>
-            <p><a href="../../">Open it</a> - <a href="../xeoifc-web/">the calls it makes</a>.</p>
+            <p><a href="https://xeofoundry.github.io/xeoIFC-apps/">Open it</a> - <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-web/">the calls it makes</a>.</p>
         </div>
         <div class="recipe">
             <h3>xeokit</h3>
             <p>Load <code>.ifc</code> and <code>.ifczip</code> into a xeokit viewer, with no XKT or glTF files to prepare.</p>
-            <p><a href="../../xeokit-direct-ifc-loading/">Documentation and examples</a></p>
+            <p><a href="https://xeofoundry.github.io/xeoIFC/xeokit-direct-ifc-loading/">Documentation and examples</a></p>
         </div>
         <div class="recipe">
             <h3>C</h3>
             <p><code>external_walls.c</code> with CMake, on the library from <code>xeoifc-lib-&lt;platform&gt;.zip</code>.</p>
-            <p><a href="https://github.com/xeofoundry/xeoIFC/tree/main/examples/c">examples/c</a></p>
+            <p><a href="https://github.com/xeofoundry/xeoIFC-apps/tree/main/examples/c">examples/c</a></p>
         </div>
         <div class="recipe">
             <h3>C# (.NET 8)</h3>
             <p><code>Program.cs</code> with P/Invoke: <code>dotnet run -- xeoifc.dll model.ifc</code>.</p>
-            <p><a href="https://github.com/xeofoundry/xeoIFC/tree/main/examples/csharp">examples/csharp</a></p>
+            <p><a href="https://github.com/xeofoundry/xeoIFC-apps/tree/main/examples/csharp">examples/csharp</a></p>
         </div>
         <div class="recipe">
             <h3>Python</h3>
             <p><code>external_walls.py</code> with ctypes, no packages: <code>python external_walls.py xeoifc.dll model.ifc</code>.</p>
-            <p><a href="https://github.com/xeofoundry/xeoIFC/tree/main/examples/python">examples/python</a></p>
+            <p><a href="https://github.com/xeofoundry/xeoIFC-apps/tree/main/examples/python">examples/python</a></p>
         </div>
         <div class="recipe">
             <h3>Desktop application</h3>
             <p>xeoIFC Qt: a complete C++ viewer on the library, with the library drawing into the window. Open source (MIT).</p>
-            <p><a href="../xeoifc-qt/">The calls it makes and its load times</a></p>
+            <p><a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-qt/">The calls it makes and its load times</a></p>
             <p>xeoIFC gpui: a viewer in Rust with gpui on the same library, without Qt. Open source (MIT).</p>
-            <p><a href="../xeoifc-gpui/">How a gpui window hosts the 3D view</a></p>
+            <p><a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-gpui/">How a gpui window hosts the 3D view</a></p>
             <p>xeoIFC WPF: a viewer in C# with WPF on the same library, with the features of xeoIFC Qt. Open source (MIT).</p>
-            <p><a href="../xeoifc-wpf/">How a WPF window hosts the 3D view</a></p>
+            <p><a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-wpf/">How a WPF window hosts the 3D view</a></p>
         </div>
     </div>
 
     <p>Downloads: <a href="https://github.com/xeofoundry/xeoIFC/releases/">xeoifc-wasm.zip</a>
         (the WebAssembly library with JavaScript bindings and TypeScript declarations, without the viewer application) and
         the native library with its C header:
-        <a href="https://github.com/xeofoundry/xeoIFC/releases/latest/download/xeoifc-lib-windows-amd64.zip">xeoifc-lib-windows-amd64.zip</a>,
-        <a href="https://github.com/xeofoundry/xeoIFC/releases/latest/download/xeoifc-lib-linux-amd64.zip">xeoifc-lib-linux-amd64.zip</a> and
-        <a href="https://github.com/xeofoundry/xeoIFC/releases/latest/download/xeoifc-lib-linux-arm64.zip">xeoifc-lib-linux-arm64.zip</a>
-        - all releases on the
-        <a href="https://github.com/xeofoundry/xeoIFC/releases/">releases page</a>.</p>
+        <a href="https://github.com/xeofoundry/xeoIFC-apps/releases/latest/download/xeoifc-lib-windows-amd64.zip">xeoifc-lib-windows-amd64.zip</a>,
+        <a href="https://github.com/xeofoundry/xeoIFC-apps/releases/latest/download/xeoifc-lib-linux-amd64.zip">xeoifc-lib-linux-amd64.zip</a> and
+        <a href="https://github.com/xeofoundry/xeoIFC-apps/releases/latest/download/xeoifc-lib-linux-arm64.zip">xeoifc-lib-linux-arm64.zip</a>
+        - all releases of <a href="https://github.com/xeofoundry/xeoIFC/releases/">xeoIFC</a> and
+        <a href="https://github.com/xeofoundry/xeoIFC-apps/releases/">xeoIFC-apps</a>.</p>
 
     <h2>3. The same API everywhere</h2>
 
@@ -193,9 +193,9 @@ xeoifc -i model.ifc -o model.glb --license-key KEY # command line, or XEO_IFC_LI
         <a href="https://xeofoundry.com">contact xeoFoundry</a>.</p>
 
     <footer>
-        <a href="../">All showcases</a> -
-        More: <a href="../xeoifc-web/">a browser IFC viewer on the WebAssembly library</a> - <a href="../xeoifc-qt/">a desktop IFC viewer
-        on xeoifc.dll</a> - <a href="../xeoifc-gpui/">a Rust desktop viewer with gpui</a> - <a href="../xeoifc-wpf/">a C# desktop viewer with WPF</a> - <a href="../villa/">a villa from one picture</a> -
+        <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/">All showcases</a> -
+        More: <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-web/">a browser IFC viewer on the WebAssembly library</a> - <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-qt/">a desktop IFC viewer
+        on xeoifc.dll</a> - <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-gpui/">a Rust desktop viewer with gpui</a> - <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/xeoifc-wpf/">a C# desktop viewer with WPF</a> - <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/">a villa from one picture</a> -
         Back to the repository: <a href="https://github.com/xeofoundry/xeoIFC">github.com/xeofoundry/xeoIFC</a> -
         Powered by xeoFoundry - <a href="https://xeofoundry.com">www.xeofoundry.com</a>
     </footer>

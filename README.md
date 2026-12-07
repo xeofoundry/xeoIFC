@@ -1,6 +1,6 @@
-<!-- Generated file: edit the source in the dev repository. sha256:77489384e616b502 -->
+<!-- Generated file: edit the source in the dev repository. sha256:d24166f3a62246a4 -->
 <h1 align="center">
-  <a href="https://xeofoundry.github.io/xeoIFC/">
+  <a href="https://xeofoundry.github.io/xeoIFC-apps/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/showcase/readme/xeoIFC-logo-on-dark.svg">
       <img src="docs/showcase/readme/xeoIFC-logo-on-light.svg" width="320" alt="xeoIFC">
@@ -16,15 +16,15 @@
 </p-->
 
 <p align="center">
-  <a href="https://xeofoundry.github.io/xeoIFC/showcase/garabit/"><img src="docs/showcase/readme/Garabit-viaduct-bearing-xeoIFC.webp"
+  <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/garabit/"><img src="docs/showcase/readme/Garabit-viaduct-bearing-xeoIFC.webp"
   width="100%" alt="xeoIFC viewer with the Garabit viaduct: a bearing of the arch, cut by a section plane, with the element tree and the property panel"></a>
 </p>
 
 <p align="center"><sub>In the picture: the Garabit viaduct. 9 IFC files in one scene, 678,768 rivets. Created with xeoIFC,
-see <a href="https://xeofoundry.github.io/xeoIFC/showcase/garabit/">showcase</a>.</sub></p>
+see <a href="https://xeofoundry.github.io/xeoIFC-apps/showcase/garabit/">showcase</a>.</sub></p>
 
 > [!TIP]
-> Quick start: open the [live demo](https://xeofoundry.github.io/xeoIFC/) to try xeoIFC in your browser (powered by WebAssembly).
+> Quick start: open the [live demo](https://xeofoundry.github.io/xeoIFC-apps/) to try xeoIFC in your browser (powered by WebAssembly).
 
 
 <!--
@@ -39,7 +39,7 @@ xeoIFC reads, queries, tessellates, converts and writes IFC (`.ifc`, `.ifczip`; 
   is validated, its metadata is checked against the IFC source by an independent reader, meshes are tested for open
   edges, gaps and missing openings, and each element is compared with the previous release.
 - **IFC 4.3 infrastructure.** Alignments, sectioned solids and georeferenced models, as in the
-  [Viadotto Acerno bridge](https://xeofoundry.github.io/xeoIFC/?load=Viadotto-Acerno.ifczip).
+  [Viadotto Acerno bridge](https://xeofoundry.github.io/xeoIFC-apps/?load=Viadotto-Acerno.ifczip).
 
 <!--- **Private by design.** In the browser the files are processed locally with WebAssembly and WebGPU; nothing is
   uploaded.
@@ -47,27 +47,25 @@ xeoIFC reads, queries, tessellates, converts and writes IFC (`.ifc`, `.ifczip`; 
 
 - **One engine, every platform.** Browser, Windows x64, Linux x64 and arm64.
 
-xeoIFC is delivered in four forms:
+This repository holds the xeoIFC core, delivered in three forms:
 
 1. **Command-line tool** - The successor to [cxconverter](https://github.com/Creoox/creoox-ifc2gltfcxconverter), offering better geometry quality and far more capabilities. It covers the standard IFC to glTF/GLB/XKT workflow with [xeokit](https://github.com/xeokit/xeokit-sdk) metadata, and also supports [SLPK (I3S) for Esri ArcGIS](esri/README.md) and raw IFC metadata.
-2. **Native library** - `xeoifc.dll` / `libxeoifc.so` with a C ABI, for desktop and server applications in C++, C#, Python, Java, ...
-3. **WebAssembly library** - wasm modules with a JavaScript/TypeScript API, for web applications.
-4. **Loader for xeokit** - loads IFC directly into a xeokit viewer, without server side conversion steps.
+2. **WebAssembly library** - wasm modules with a JavaScript/TypeScript API, for web applications.
+3. **Loader for xeokit** - loads IFC directly into a xeokit viewer, without server side conversion steps.
 
 ```mermaid
 flowchart TD
     E["xeoIFC engine (Rust)<br/>read, query, tessellate, convert, write"]
     E --> CLI["1\. Command-line tool<br/>xeoifc.exe"]
-    E --> NAT["2\. Native library<br/>xeoifc.dll / libxeoifc.so"]
-    E --> WASM["3\. WebAssembly library<br/>wasm + JS/TS API"]
-    WASM --> XL["4\. Loader for xeokit<br/>XeoIFCLoaderPlugin"]
+    E --> WASM["2\. WebAssembly library<br/>wasm + JS/TS API"]
+    WASM --> XL["3\. Loader for xeokit<br/>XeoIFCLoaderPlugin"]
     CLI --> U1["Batch conversion<br/>on a server or in CI"]
-    NAT --> U2["Desktop and server apps<br/>C++, C#, Python, Java"]
     WASM --> U3["Web apps that process<br/>IFC in the browser"]
     XL --> U4["xeokit viewers that load<br/>IFC, no XKT or glTF needed"]
 ```
 
-Example use cases: [xeoIFC showcase](https://xeofoundry.github.io/xeoIFC/showcase/).
+The applications on xeoIFC (xeoIFC Web in the browser, the desktop viewers xeoIFC Qt, gpui and WPF), the native library
+(`xeoifc.dll` / `libxeoifc.so` with a C ABI) and the showcases are in [xeoIFC-apps](https://github.com/xeofoundry/xeoIFC-apps).
 
 ## 1. Command-line converter
 
@@ -87,30 +85,15 @@ The native converter turns `.ifc` and `.ifczip` files into glTF 2.0 (`.glb`, `.g
 
 Features, options, output files and license key: [converter/README.md](converter/README.md)
 
-## 2. Native library
-
-`xeoifc.dll` (`libxeoifc.so` on Linux) exposes the engine through a C ABI for desktop and server applications in C++, C#,
-Python, Java and other languages.
-
-<p align="center">
-  <a href="https://xeofoundry.github.io/xeoIFC/showcase/xeoifc-qt/"><img src="docs/showcase/readme/xeoIFC-Qt-Clinic.png"
-  width="100%" alt="xeoIFC Qt, an open-source desktop IFC viewer on xeoifc.dll: steel frame, ducts and plumbing of a clinic building, with a selected duct and its flow properties"></a>
-</p>
-
-<p align="center"><sub>In the picture: xeoIFC Qt, an open-source desktop viewer for Windows and Linux: about 4,500 lines
-of C++ on <code>xeoifc.dll</code>. Loaded: structure, HVAC, plumbing and electrical models of the Medical Clinic sample
-building in one scene, with a selected duct and its properties.</sub></p>
-
-Library details, examples and the Qt, gpui and WPF demo viewers: [Native library](native/README.md).
-
-## 3. WebAssembly library
+## 2. WebAssembly library
 
 The WebAssembly library is the xeoIFC engine for web applications: wasm modules with JavaScript bindings and TypeScript
 declarations. IFC files are processed in the browser; nothing is uploaded.
 
-Library details, demo viewer, features and downloads: [WebAssembly library](webassembly/README.md).
+Library details and downloads: [WebAssembly library](webassembly/README.md). Its demo application, xeoIFC Web, is in
+[xeoIFC-apps](https://github.com/xeofoundry/xeoIFC-apps#1-xeoifc-web).
 
-## 4. Loader for xeokit (XeoIFCLoaderPlugin)
+## 3. Loader for xeokit (XeoIFCLoaderPlugin)
 
 The WebAssembly library also feeds a [xeokit](https://github.com/xeokit/xeokit-sdk) viewer directly, with no XKT or glTF file in between:
 the plugin runs xeoIFC in a Web Worker, unpacks its geometry buffer into a xeokit `SceneModel`, builds the `MetaModel` from the
@@ -135,7 +118,7 @@ The examples: a xeokit viewer that loads dropped files, and metadata from IFC fo
 
 ## Esri ArcGIS export
 
-The command-line converter and xeoIFC Web export IFC models as I3S scene layer packages (`.slpk`) for ArcGIS Pro, ArcGIS
+The command-line converter and [xeoIFC Web](https://xeofoundry.github.io/xeoIFC-apps/) export IFC models as I3S scene layer packages (`.slpk`) for ArcGIS Pro, ArcGIS
 Online and the ArcGIS Maps SDK for JavaScript. One or several IFC files go into one layer, and each element keeps its IFC
 attributes and property sets as fields. By default the layer is global: the vertices are transformed from the CRS the IFC
 files declare into WGS 84, so the model shows in its place over world imagery and terrain. A local layer in a projected
@@ -175,16 +158,15 @@ self-contained HTML viewer of each file, rendered views, and the load time and m
 
 ## Architecture
 
-One Rust engine powers the WebAssembly library, the command-line converter and the native library, with a shared document
-API and geometry engine. See [Architecture](architecture/integration-map.md) for details.
+One Rust engine powers the WebAssembly library, the command-line converter and the
+[native library](https://github.com/xeofoundry/xeoIFC-apps#5-native-library), with a shared document API and geometry engine. See [Architecture](architecture/integration-map.md) for details.
 
 ## Third-party software
 
-The xeoIFC libraries and the converter include open-source components (Rust crates under MIT, Apache-2.0,
-ISC, Zlib and similar permissive licences, among them `laz` for LAZ point clouds, `wgpu`, `i_overlay`,
-`earcutr` and `delaunator`), plus code derived from jcadlib and csg.js. The full list with all licence
-texts ships as `THIRD-PARTY-NOTICES.txt` in every release package and with xeoIFC Web:
-[THIRD-PARTY-NOTICES.txt](https://xeofoundry.github.io/xeoIFC/THIRD-PARTY-NOTICES.txt)
+The converter and the WebAssembly library include open-source components (Rust crates under MIT, Apache-2.0,
+ISC, Zlib and similar permissive licences, among them `laz` for LAZ point clouds, `i_overlay`, `earcutr` and
+`delaunator`), plus code derived from csg.js and other ported code. Each release package lists exactly the
+components it contains, with all licence texts, in its `THIRD-PARTY-NOTICES.txt`:
 
-The xeoIFC gpui packages add `THIRD-PARTY-NOTICES-gpui.txt` for the Rust crates of that application (gpui and its
-dependencies, under Apache-2.0, MIT and similar permissive licences).
+- Command-line tool: [THIRD-PARTY-NOTICES.txt](https://xeofoundry.github.io/xeoIFC/THIRD-PARTY-NOTICES.txt)
+- WebAssembly library: [THIRD-PARTY-NOTICES-wasm.txt](https://xeofoundry.github.io/xeoIFC/THIRD-PARTY-NOTICES-wasm.txt)

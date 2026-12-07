@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:125f9cd1262c4909 -->
+<!-- Generated file: edit the source in the dev repository. sha256:74e13f7bfa86700b -->
 # Esri ArcGIS export (I3S / SLPK)
 
 [Back to xeoIFC](../README.md#esri-arcgis-export)
@@ -111,12 +111,12 @@ IFC files that declare no CRS:
   those are probably map coordinates, and `i3sWkid` must name their CRS.
 - Without such an IfcSite, or when a file has an `IfcMapConversion` without an EPSG code, the export is refused.
 
-Before an export, the Georeferencing tool of [xeoIFC Web](https://xeofoundry.github.io/xeoIFC/) shows the coordinate
+Before an export, the Georeferencing tool of [xeoIFC Web](https://xeofoundry.github.io/xeoIFC-apps/) shows the coordinate
 metadata of the loaded models and checks their reference points.
 
 ## Export from xeoIFC Web
 
-[xeoIFC Web](https://xeofoundry.github.io/xeoIFC/) exports in the browser; the IFC files are not uploaded.
+[xeoIFC Web](https://xeofoundry.github.io/xeoIFC-apps/) exports in the browser; the IFC files are not uploaded.
 
 **Export button.** The button next to *Export* shows the export format (`.ifc` at first) and opens the export settings.
 Choose *I3S scene layer (.slpk)* as the format:
