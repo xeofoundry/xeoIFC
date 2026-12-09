@@ -1,0 +1,1093 @@
+xeoIFC Testing License
+
+Copyright (c) 2026 XeoFoundry SA, https://xeofoundry.com/
+
+Redistribution and use in binary form, without modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions must be used solely for the purpose of testing and evaluation of the software.
+
+2. Redistributions must reproduce the above copyright notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the xeoIFC nor the names of its contributors may be used to endorse or promote products derived
+   from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+---
+Licensing & Commercial Use
+
+Commercial and production use of xeoIFC needs a licence: single-user, server (CLI), or a custom build with support.
+
+Contact us at contact@creoox.com or visit https://github.com/xeofoundry/xeoIFC for more information.
+
+---
+Third Party dependencies:
+
+The xeoIFC command-line tool (xeoifc, xeoifc.exe) contains the following components.
+Their licence texts are in third_party/licenses/core/<component>/ of the release packages.
+
+csg.js - BSP mesh boolean algorithm (crates/ifc-geom/src/bsp.rs)
+Copyright (c) 2011 Evan Wallace (http://madebyevan.com/)
+Link to source: https://github.com/evanw/csg.js
+MIT License [https://opensource.org/license/mit]
+
+adler2 2.0.1
+Copyright (C) Jonas Schievink
+BSD Zero Clause License [https://opensource.org/license/0bsd], or MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+aligned-vec 0.6.4
+Copyright (c) 2022 sarah
+MIT License [https://opensource.org/license/mit]
+
+allocator-api2 0.2.21
+Copyright (c) Zakarum
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+arrayvec 0.7.8
+Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+ash 0.38.0+1.3.281
+Copyright 2016 Maik Klein
+Copyright (c) 2016 ASH
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+async-channel 2.5.0
+Copyright (c) Stjepan Glavina
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+bit-set 0.9.1
+Copyright (c) 2026 The Rust Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+bit-vec 0.9.1
+Copyright (c) 2023 The Rust Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+bitflags 2.13.1
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+block-buffer 0.12.1
+Copyright (c) 2018-2025 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+boa_ast 0.22.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+boa_engine 0.22.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+boa_gc 0.22.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+boa_interner 0.22.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+boa_parser 0.22.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+boa_string 0.22.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+bytemuck 1.25.2
+Copyright (c) 2019 Daniel "Lokathor" Gee.
+zlib License [https://opensource.org/license/zlib], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+calendrical_calculations 0.2.4
+Copyright 2023 The Unicode Consortium
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+cfg-if 1.0.4
+Copyright (c) 2014 Alex Crichton
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+chacha20 0.10.2
+Copyright (c) 2019-2026 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+chrono 0.4.45
+Copyright (c) 2014, Kang Seonghoon.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+cmov 0.5.4
+Copyright (c) 2022-2026 The RustCrypto Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+codespan-reporting 0.13.1
+Copyright (c) Brendan Zabarauskas
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+concurrent-queue 2.5.0
+Copyright (c) Stjepan Glavina, Taiki Endo, John Nunley
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+core_maths 0.1.1
+Copyright (c) 2024 Robert Bastian
+MIT License [https://opensource.org/license/mit]
+
+cow-utils 0.1.3
+Copyright (c) 2020 Ingvar Stepanyan
+MIT License [https://opensource.org/license/mit]
+
+cpufeatures 0.3.1
+Copyright (c) 2020-2026 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+crossbeam-utils 0.8.23
+Copyright (c) 2019 The Crossbeam Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+crypto-common 0.2.2
+Copyright (c) 2021-2026 RustCrypto Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+ctutils 0.4.2
+Copyright (c) 2025-2026 The RustCrypto Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+dashmap 6.2.1
+Copyright (c) 2019 Acrimon
+MIT License [https://opensource.org/license/mit]
+
+delaunator 1.1.0
+Copyright (c) 2018, Mapbox
+ISC License [https://opensource.org/license/isc-license-txt]
+
+deranged 0.5.8
+Copyright 2024 Jacob Pratt et al.
+Copyright (c) 2024 Jacob Pratt et al.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+digest 0.11.3
+Copyright (c) 2017-2025 RustCrypto Developers
+Copyright (c) 2017 Artyom Pavlov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+dynify 0.1.2
+Copyright (c) Loi Chyan
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+earcutr 0.5.0
+Copyright (c) 2016, Mapbox
+Copyright (c) 2018, Tree Cricket
+ISC License [https://opensource.org/license/isc-license-txt]
+
+either 1.17.0
+Copyright (c) 2015
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+equator 0.4.2
+Copyright (c) 2023 sarah
+MIT License [https://opensource.org/license/mit]
+
+equivalent 1.0.2
+Copyright (c) 2016--2023
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+event-listener 5.4.2
+Copyright (c) Stjepan Glavina, John Nunley
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+event-listener-strategy 0.5.4
+Copyright (c) John Nunley
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+fast-float2 0.2.4
+Copyright 2021 Ivan Smirnov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+fastrand 2.5.0
+Copyright (c) Stjepan Glavina
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+fixedbitset 0.5.7
+Copyright (c) 2015-2017
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+float16 0.1.7
+Copyright (c) Kathryn Long, Alex Huszagh
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+foldhash 0.1.5
+Copyright (c) 2024 Orson Peters
+zlib License [https://opensource.org/license/zlib]
+
+foldhash 0.2.0
+Copyright (c) 2024 Orson Peters
+zlib License [https://opensource.org/license/zlib]
+
+futures-concurrency 7.7.1
+Copyright 2020 Yoshua Wuyts
+Copyright (c) 2020 Yoshua Wuyts
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+futures-core 0.3.33
+Copyright (c) 2016 Alex Crichton
+Copyright (c) 2017 The Tokio Authors
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+futures-io 0.3.34
+Copyright (c) 2016 Alex Crichton
+Copyright (c) 2017 The Tokio Authors
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+futures-lite 2.6.1
+Copyright (c) 2016 Alex Crichton
+Copyright (c) 2017 The Tokio Authors
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+getrandom 0.4.3
+Copyright (c) 2018-2026 The rust-random Project Developers
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+glam 0.33.2
+Copyright 2020 Cameron Hart
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+gpu-allocator 0.28.0
+Copyright 2021 Traverse Research B.V.
+Copyright (c) 2021 Traverse Research B.V.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+gpu-descriptor 0.3.2
+Copyright (c) Zakarum
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+gpu-descriptor-types 0.2.0
+Copyright (c) Zakarum
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+half 2.7.1
+Copyright (c) Kathryn Long
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hashbrown 0.14.5
+Copyright (c) 2016 Amanieu d'Antras
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hashbrown 0.15.5
+Copyright (c) 2016 Amanieu d'Antras
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hashbrown 0.16.1
+Copyright (c) 2016 Amanieu d'Antras
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hashbrown 0.17.1
+Copyright (c) 2016 Amanieu d'Antras
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hexf-parse 0.2.1
+Copyright (c) Kang Seonghoon
+Creative Commons Zero v1.0 Universal [https://creativecommons.org/publicdomain/zero/1.0/]
+
+hmac 0.13.0
+Copyright (c) 2017 Artyom Pavlov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hybrid-array 0.4.15
+Copyright (c) 2022-2026 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+i_float 1.16.0
+Copyright (c) 2023 iShape-Rust
+MIT License [https://opensource.org/license/mit]
+
+i_key_sort 0.10.3
+Copyright (c) Nail Sharipov
+MIT License [https://opensource.org/license/mit]
+
+i_overlay 4.5.2
+Copyright (c) Nail Sharipov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+i_shape 1.18.0
+Copyright (c) 2023 iShape-Rust
+MIT License [https://opensource.org/license/mit]
+
+i_tree 0.18.0
+Copyright (c) 2024 iShape-Rust
+MIT License [https://opensource.org/license/mit]
+
+iana-time-zone 0.1.65
+Copyright 2020 Andrew Straw
+Copyright (c) 2020 Andrew D. Straw
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+icu_calendar 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_calendar_data 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_collections 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_locale_core 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_locale_fallback 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_locale_fallback_data 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_normalizer 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_normalizer_data 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_properties 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_properties_data 2.3.0
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+icu_provider 2.3.1
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+indexmap 2.14.0
+Copyright (c) 2016--2017
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+intrusive-collections 0.10.3
+Copyright (c) 2016 Amanieu d'Antras
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+itertools 0.14.0
+Copyright (c) 2015
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+itertools 0.15.0
+Copyright (c) 2015
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+itoa 1.0.18
+Copyright (c) David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+ixdtf 0.6.6
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+libc 0.2.189
+Copyright (c) The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+libloading 0.8.9
+Copyright © 2015, Simonas Kazlauskas
+ISC License [https://opensource.org/license/isc-license-txt]
+
+libm 0.2.16
+Copyright (c) 2018 Jorge Aparicio
+Copyright © 2005-2020 Rich Felker, et al.
+Copyright © 1993,2004 Sun Microsystems or
+MIT License [https://opensource.org/license/mit]
+
+litemap 0.8.3
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+lock_api 0.4.14
+Copyright (c) 2016 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+log 0.4.33
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+memchr 2.8.3
+Copyright (c) 2015 Andrew Gallant
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+miniz_oxide 0.8.9
+Copyright 2013-2014 RAD Game Tools and Valve Software
+Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+Copyright (c) 2017 Frommi
+MIT License [https://opensource.org/license/mit], or zlib License [https://opensource.org/license/zlib], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+naga 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+num_enum 0.7.6
+Copyright (c) 2018, Daniel Wagner-Hall
+BSD 3-Clause License [https://opensource.org/license/bsd-3-clause], or MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+num_threads 0.1.7
+Copyright 2021 Jacob Pratt
+Copyright (c) 2021 Jacob Pratt
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+num-bigint 0.5.1
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+num-conv 0.2.2
+Copyright (c) Jacob Pratt
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+num-integer 0.1.47
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+num-traits 0.2.19
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+once_cell 1.21.4
+Copyright (c) Aleksey Kladov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+oneshot 0.2.1
+Copyright (c) Linus Färnstrand
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+ordered-float 5.3.0
+Copyright (c) 2015 Jonathan Reem
+MIT License [https://opensource.org/license/mit]
+
+parking 2.2.1
+Copyright 2014-2020 The Rust Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+parking_lot 0.12.5
+Copyright (c) 2016 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+parking_lot_core 0.9.12
+Copyright (c) 2016 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+pbkdf2 0.13.0
+Copyright (c) 2017 Artyom Pavlov
+Copyright (c) 2018-2023 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+phf 0.14.0
+Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
+MIT License [https://opensource.org/license/mit]
+
+phf_shared 0.14.0
+Copyright (c) 2014-2022 Steven Fackler, Yuki Okushi
+MIT License [https://opensource.org/license/mit]
+
+pin-project 1.1.13
+Copyright (c) the pin-project authors
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+pin-project-lite 0.2.17
+Copyright (c) the pin-project-lite authors
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+pollster 0.4.0
+Copyright (c) 2020-2021 Joshua Barretto
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+portable-atomic 1.15.0
+Copyright (c) the portable-atomic authors
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+potential_utf 0.1.6
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+powerfmt 0.2.0
+Copyright 2023 Jacob Pratt et al.
+Copyright (c) 2023 Jacob Pratt et al.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+presser 0.3.1
+Copyright (c) 2019 Embark Studios
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+profiling 1.0.18
+Copyright (c) Philip Degarmo
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+rand 0.10.2
+Copyright 2018 Developers of the Rand project
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+rand_core 0.10.1
+Copyright (c) 2018-2026 The Rand Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+range-alloc 0.1.5
+Copyright (c) 2023 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+raw-window-handle 0.6.2
+Copyright (c) 2019 Osspial
+Copyright (c) 2020 Osspial
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or zlib License [https://opensource.org/license/zlib]
+
+regex-lite 0.1.9
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+regress 0.12.0
+Copyright 2020 ridiculous_fish
+Copyright (c) 2020 ridiculous_fish
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+renderdoc-sys 1.1.0
+Copyright (c) 2022 Eyal Kalderon
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+robust 1.2.0
+Copyright (c) 2017 The Spade Developers
+Copyright (c) 2020 The GeoRust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+roxmltree 0.21.1
+Copyright (c) 2018 Yevhenii Reizner
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+rustc-hash 1.1.0
+Copyright (c) The Rust Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+rustc-hash 2.1.3
+Copyright (c) The Rust Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+ryu-js 1.0.3
+Copyright (c) David Tolnay, boa-dev
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or Boost Software License 1.0 [https://www.boost.org/LICENSE_1_0.txt]
+
+scopeguard 1.2.0
+Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+serde 1.0.229
+Copyright (c) Erick Tryzelaar, David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+serde_core 1.0.229
+Copyright (c) Erick Tryzelaar, David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+serde_json 1.0.151
+Copyright (c) Erick Tryzelaar, David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+sha2 0.11.0
+Copyright (c) 2016-2026 The RustCrypto Project Developers
+Copyright (c) 2016 Artyom Pavlov
+Copyright (c) 2009-2013 Mozilla Foundation
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+siphasher 1.0.3
+Copyright 2012-2016 The Rust Project Developers.
+Copyright 2016-2026 Frank Denis.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+small_btree 0.1.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+smallvec 1.15.2
+Copyright (c) 2018 The Servo Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+spirv 0.4.0+sdk-1.4.341.0
+Copyright (c) Lei Zhang
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+stable_deref_trait 1.2.1
+Copyright (c) 2017 Robert Grosse
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+static_assertions 1.1.0
+Copyright (c) 2017 Nikolai Vazquez
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+strum 0.28.0
+Copyright (c) 2019 Peter Glotfelty
+MIT License [https://opensource.org/license/mit]
+
+tag_ptr 0.1.0
+Copyright (c) boa-dev
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+tap 1.0.1
+Copyright (c) 2017 Elliot Linder
+MIT License [https://opensource.org/license/mit]
+
+temporal_rs 0.2.6
+Copyright 2024 Boa
+Copyright (c) 2024 Boa
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+thin-vec 0.2.20
+Copyright (c) Aria Beingessner
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+thiserror 2.0.20
+Copyright (c) David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+time 0.3.55
+Copyright (c) Jacob Pratt et al.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+time-core 0.1.9
+Copyright (c) Jacob Pratt et al.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+timezone_provider 0.2.6
+Copyright 2024 Boa
+Copyright (c) 2024 Boa
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+tinystr 0.8.4
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+typenum 1.20.1
+Copyright 2014 Paho Lurie-Gregg
+Copyright (c) 2014 Paho Lurie-Gregg
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+unicode-ident 1.0.24
+Copyright © 1991-2023 Unicode, Inc.
+(MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]) and Unicode License v3 [https://www.unicode.org/license.txt]
+
+unicode-width 0.2.2
+Copyright (c) 2015 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+utf16_iter 1.0.5
+Copyright (c) Henri Sivonen
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+utf8_iter 1.0.4
+Copyright (c) Henri Sivonen
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+wgpu 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wgpu-core 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wgpu-core-deps-windows-linux-android 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wgpu-hal 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wgpu-naga-bridge 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wgpu-types 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows 0.62.2
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-collections 0.3.2
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-core 0.62.2
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-future 0.3.2
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-link 0.2.1
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-numerics 0.3.1
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-result 0.4.1
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-strings 0.5.1
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+windows-threading 0.2.1
+Copyright (c) Microsoft Corporation.
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+write16 1.0.0
+Copyright (c) the write16 authors
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+writeable 0.6.4
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+xsum 0.1.6
+Copyright 2015, 2018, 2021, 2024 Radford M. Neal
+Copyright 2025 Keita Nonaka
+MIT License [https://opensource.org/license/mit]
+
+yoke 0.8.3
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+zerocopy 0.8.56
+Copyright 2023 The Fuchsia Authors
+Copyright 2019 The Fuchsia Authors.
+BSD 2-Clause License [https://opensource.org/license/bsd-2-clause], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+zerofrom 0.1.8
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+zerotrie 0.2.5
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+zerovec 0.11.8
+Copyright © 2020-2024 Unicode, Inc.
+Unicode License v3 [https://www.unicode.org/license.txt]
+
+zmij 1.0.23
+Copyright (c) David Tolnay
+MIT License [https://opensource.org/license/mit]
+
+The xeoIFC WebAssembly library (the xeoifc-wasm package and the xeokit loader plugin) contains the following components.
+Their licence texts are in third_party/licenses/wasm/<component>/ of the release packages.
+
+jcadlib - JT integer and topology decoding (crates/jt-reader)
+Copyright (c) 2014 Johannes Raida
+MIT License [https://opensource.org/license/mit]
+
+csg.js - BSP mesh boolean algorithm (crates/ifc-geom/src/bsp.rs)
+Copyright (c) 2011 Evan Wallace (http://madebyevan.com/)
+Link to source: https://github.com/evanw/csg.js
+MIT License [https://opensource.org/license/mit]
+
+LASzip - LAZ point-cloud compression (via the `laz` crate, listed below)
+Copyright (c) Martin Isenburg, rapidlasso GmbH
+Link to source: https://github.com/LASzip/LASzip
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+rvmparser - AVEVA PDMS RVM primitive conventions (crates/viewer/wasm-formats/src/rvm.rs)
+Copyright (c) 2018-2021 Christopher Dyken
+Link to source: https://github.com/cdyk/rvmparser
+MIT License [https://opensource.org/license/mit]
+
+AVEVA PDMS colour numbers (crates/viewer/wasm-formats/src/rvm.rs)
+Link to source: https://docs.cognite.com/cdf/3d/rvm-colors
+No licence: facts, listed for provenance
+
+adler2 2.0.1
+Copyright (C) Jonas Schievink
+BSD Zero Clause License [https://opensource.org/license/0bsd], or MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+arrayvec 0.7.8
+Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+bitflags 2.13.1
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+block-buffer 0.12.1
+Copyright (c) 2018-2025 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+bytemuck 1.25.2
+Copyright (c) 2019 Daniel "Lokathor" Gee.
+zlib License [https://opensource.org/license/zlib], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+byteorder 1.5.0
+Copyright (c) 2015 Andrew Gallant
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+cfg-if 1.0.4
+Copyright (c) 2014 Alex Crichton
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+cmov 0.5.4
+Copyright (c) 2022-2026 The RustCrypto Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+console_error_panic_hook 0.1.7
+Copyright (c) 2018 Nick Fitzgerald
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+console_log 1.1.0
+Copyright (c) 2018 Matthew Nicholson
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+crypto-common 0.2.2
+Copyright (c) 2021-2026 RustCrypto Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+ctutils 0.4.2
+Copyright (c) 2025-2026 The RustCrypto Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+delaunator 1.1.0
+Copyright (c) 2018, Mapbox
+ISC License [https://opensource.org/license/isc-license-txt]
+
+digest 0.11.3
+Copyright (c) 2017-2025 RustCrypto Developers
+Copyright (c) 2017 Artyom Pavlov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+e57 0.11.13
+Copyright (c) 2023 cry-inc
+MIT License [https://opensource.org/license/mit]
+
+earcutr 0.5.0
+Copyright (c) 2016, Mapbox
+Copyright (c) 2018, Tree Cricket
+ISC License [https://opensource.org/license/isc-license-txt]
+
+either 1.17.0
+Copyright (c) 2015
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+foldhash 0.2.0
+Copyright (c) 2024 Orson Peters
+zlib License [https://opensource.org/license/zlib]
+
+futures-core 0.3.33
+Copyright (c) 2016 Alex Crichton
+Copyright (c) 2017 The Tokio Authors
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+futures-task 0.3.33
+Copyright (c) 2016 Alex Crichton
+Copyright (c) 2017 The Tokio Authors
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+futures-util 0.3.33
+Copyright (c) 2016 Alex Crichton
+Copyright (c) 2017 The Tokio Authors
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+glam 0.33.2
+Copyright 2020 Cameron Hart
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hashbrown 0.16.1
+Copyright (c) 2016 Amanieu d'Antras
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hmac 0.13.0
+Copyright (c) 2017 Artyom Pavlov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+hybrid-array 0.4.15
+Copyright (c) 2022-2026 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+i_float 1.16.0
+Copyright (c) 2023 iShape-Rust
+MIT License [https://opensource.org/license/mit]
+
+i_key_sort 0.10.3
+Copyright (c) Nail Sharipov
+MIT License [https://opensource.org/license/mit]
+
+i_overlay 4.5.2
+Copyright (c) Nail Sharipov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+i_shape 1.18.0
+Copyright (c) 2023 iShape-Rust
+MIT License [https://opensource.org/license/mit]
+
+i_tree 0.18.0
+Copyright (c) 2024 iShape-Rust
+MIT License [https://opensource.org/license/mit]
+
+itertools 0.14.0
+Copyright (c) 2015
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+itoa 1.0.18
+Copyright (c) David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+js-sys 0.3.103
+Copyright (c) 2014 Alex Crichton
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+laz 0.13.0
+Copyright [2023] [Thomas Montaigu]
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+libm 0.2.16
+Copyright (c) 2018 Jorge Aparicio
+Copyright © 2005-2020 Rich Felker, et al.
+Copyright © 1993,2004 Sun Microsystems or
+MIT License [https://opensource.org/license/mit]
+
+log 0.4.33
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+memchr 2.8.3
+Copyright (c) 2015 Andrew Gallant
+The Unlicense [https://unlicense.org], or MIT License [https://opensource.org/license/mit]
+
+miniz_oxide 0.8.9
+Copyright 2013-2014 RAD Game Tools and Valve Software
+Copyright 2010-2014 Rich Geldreich and Tenacious Software LLC
+Copyright (c) 2017 Frommi
+MIT License [https://opensource.org/license/mit], or zlib License [https://opensource.org/license/zlib], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+num-traits 0.2.19
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+once_cell 1.21.4
+Copyright (c) Aleksey Kladov
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+pbkdf2 0.13.0
+Copyright (c) 2017 Artyom Pavlov
+Copyright (c) 2018-2023 The RustCrypto Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+pin-project-lite 0.2.17
+Copyright (c) the pin-project-lite authors
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+profiling 1.0.18
+Copyright (c) Philip Degarmo
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+raw-window-handle 0.6.2
+Copyright (c) 2019 Osspial
+Copyright (c) 2020 Osspial
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or zlib License [https://opensource.org/license/zlib]
+
+regex-lite 0.1.9
+Copyright (c) 2014 The Rust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+robust 1.2.0
+Copyright (c) 2017 The Spade Developers
+Copyright (c) 2020 The GeoRust Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+roxmltree 0.21.1
+Copyright (c) 2018 Yevhenii Reizner
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+rustc-hash 2.1.3
+Copyright (c) The Rust Project Developers
+Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0], or MIT License [https://opensource.org/license/mit]
+
+serde 1.0.229
+Copyright (c) Erick Tryzelaar, David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+serde_core 1.0.229
+Copyright (c) Erick Tryzelaar, David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+serde_json 1.0.151
+Copyright (c) Erick Tryzelaar, David Tolnay
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+sha2 0.11.0
+Copyright (c) 2016-2026 The RustCrypto Project Developers
+Copyright (c) 2016 Artyom Pavlov
+Copyright (c) 2009-2013 Mozilla Foundation
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+slab 0.4.12
+Copyright (c) 2019 Carl Lerche
+MIT License [https://opensource.org/license/mit]
+
+smallvec 1.15.2
+Copyright (c) 2018 The Servo Project Developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+static_assertions 1.1.0
+Copyright (c) 2017 Nikolai Vazquez
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+typenum 1.20.1
+Copyright 2014 Paho Lurie-Gregg
+Copyright (c) 2014 Paho Lurie-Gregg
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+unicode-ident 1.0.24
+Copyright © 1991-2023 Unicode, Inc.
+(MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]) and Unicode License v3 [https://www.unicode.org/license.txt]
+
+wasm-bindgen 0.2.126
+Copyright (c) 2014 Alex Crichton
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wasm-bindgen-futures 0.4.76
+Copyright (c) 2014 Alex Crichton
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wasm-bindgen-shared 0.2.126
+Copyright (c) 2014 Alex Crichton
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+web-sys 0.3.103
+Copyright (c) 2014 Alex Crichton
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wgpu 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+wgpu-types 29.0.4
+Copyright (c) 2025 The gfx-rs developers
+MIT License [https://opensource.org/license/mit], or Apache License 2.0 [https://www.apache.org/licenses/LICENSE-2.0]
+
+zmij 1.0.23
+Copyright (c) David Tolnay
+MIT License [https://opensource.org/license/mit]
+
+---

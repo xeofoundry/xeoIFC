@@ -1,0 +1,3 @@
+The `laz` crate is a Rust port of LASzip by Martin Isenburg / rapidlasso GmbH,
+licensed under the Apache License, Version 2.0. The Apache-2.0 text is
+reproduced with the `laz` crate.

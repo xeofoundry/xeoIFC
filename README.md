@@ -163,10 +163,8 @@ One Rust engine powers the WebAssembly library, the command-line converter and t
 
 ## Third-party software
 
-The converter and the WebAssembly library include open-source components (Rust crates under MIT, Apache-2.0,
+The converter(core) and the WebAssembly library include open-source components (Rust crates under MIT, Apache-2.0,
 ISC, Zlib and similar permissive licences, among them `laz` for LAZ point clouds, `i_overlay`, `earcutr` and
 `delaunator`), plus code derived from csg.js and other ported code. Each release package lists exactly the
-components it contains, with all licence texts, in its `THIRD-PARTY-NOTICES.txt`:
-
-- Command-line tool: [THIRD-PARTY-NOTICES.txt](https://xeofoundry.github.io/xeoIFC/THIRD-PARTY-NOTICES.txt)
-- WebAssembly library: [THIRD-PARTY-NOTICES-wasm.txt](https://xeofoundry.github.io/xeoIFC/THIRD-PARTY-NOTICES-wasm.txt)
+components it contains, with all licence texts, in third_party/licenses.
+Overall information about licenses and third party dependencies are in [LICENSE](./LICENSE)
