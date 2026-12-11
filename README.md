@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:d24166f3a62246a4 -->
+<!-- Generated file: edit the source in the dev repository. sha256:42337c050f6fd079 -->
 <h1 align="center">
   <a href="https://xeofoundry.github.io/xeoIFC-apps/">
     <picture>
@@ -66,6 +66,35 @@ flowchart TD
 
 The applications on xeoIFC (xeoIFC Web in the browser, the desktop viewers xeoIFC Qt, gpui and WPF), the native library
 (`xeoifc.dll` / `libxeoifc.so` with a C ABI) and the showcases are in [xeoIFC-apps](https://github.com/xeofoundry/xeoIFC-apps).
+
+## Features
+
+Features include (details in [converter/README.md](converter/README.md)):
+
+| Feature | xeoIFC |
+|---|---|
+| IFC input | `.ifc`, `.ifczip`; IFC 2x3, IFC 4, IFC 4.3 |
+| IFC to glTF with xeokit metadata | ✓ `.glb`, `.gltf` |
+| XKT export | ✓ written directly, convert2xkt.js step is optional |
+| Esri (GIS) export | `.slpk` (I3S); global in WGS 84 or local in a projected CRS |
+| Self-contained viewer | `.html`: 3D view and tree, opens in any browser without a server |
+| Element tree as scene graph | ✓ GUIDs kept for metadata linking in xeokit |
+| Geometry types | points, polylines, triangle meshes, text labels (`exportPolylines`, `exportTextLabels`) |
+| Configuration file | `cxconverter.json`, same keys and command-line flags as cxconverter |
+| Exclude elements by type or GUID | `excludeGeometryForIfcTypes`, `excludeMetadataForIfcTypes`, `excludeGUIDs` |
+| Include only types or GUIDs | `exportGeometryOnlyForIfcTypes`, `exportOnlyGUIDs` |
+| Mesh deduplication and element sorting | ✓ `deduplicateMeshes`, `deduplicateAccessors`, `deduplicateMaterials`; typically 50 to 80 % smaller |
+| Metadata export | `.json` (xeokit) or metadata IFC (`.ifc`, `.ifczip`): property sets, quantities, types, units, materials |
+| Group and zone associations | ✓ in the metadata JSON |
+| Opening elements visible | optional: `"excludeGeometryForIfcTypes": []` |
+| Elements outside the spatial structure | `includeOrphanedElements`: `insertAtIfcSite`, `insertAtIfcProject`, `insertAtRoot` |
+| Outer-shape extraction | `--extract-outer-shape` to `.glb`, `.slpk`, `.ifc` |
+| Writing IFC output | ✓ |
+| Editing IFC files | document API: `query`, `run`, `serve --mcp` |
+| Split and merge of IFC files | `split`, `merge` |
+| Platforms | Windows x64, Linux x64, Linux arm64, browser (WebAssembly) |
+| xeokit | tested; IFC loads directly with `XeoIFCLoaderPlugin` |
+| Professional support | ✓ [contact](#licence-and-pricing) |
 
 ## 1. Command-line converter
 
@@ -163,8 +192,9 @@ One Rust engine powers the WebAssembly library, the command-line converter and t
 
 ## Third-party software
 
-The converter(core) and the WebAssembly library include open-source components (Rust crates under MIT, Apache-2.0,
+The converter and the WebAssembly library include open-source components (Rust crates under MIT, Apache-2.0,
 ISC, Zlib and similar permissive licences, among them `laz` for LAZ point clouds, `i_overlay`, `earcutr` and
-`delaunator`), plus code derived from csg.js and other ported code. Each release package lists exactly the
-components it contains, with all licence texts, in third_party/licenses.
-Overall information about licenses and third party dependencies are in [LICENSE](./LICENSE)
+`delaunator`), plus code derived from csg.js and other ported code. [LICENSE](LICENSE) lists them, grouped by
+command-line tool and WebAssembly library. Each release package carries the same `LICENSE` and the licence texts of
+exactly the components it contains, one folder per component, in `third_party/licenses/core/` (command-line tool) or
+`third_party/licenses/wasm/` (WebAssembly library).

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>Moved to xeoIFC-apps</title>
 <link rel="canonical" href="https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/">
-<script>location.replace("https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/" + location.search + location.hash);</script>
+<script>var p = location.pathname, m = /\/xeoIFC\//i.exec(p);
+location.replace((m ? p.slice(0, m.index) + "/xeoIFC-apps/" + p.slice(m.index + 8) : "https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/") + location.search + location.hash);</script>
 <meta http-equiv="refresh" content="0; url=https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/">
 </head>
 <body>

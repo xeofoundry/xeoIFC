@@ -905,6 +905,18 @@ export class Viewer {
         wasm.viewer_set_curve_pick_mode(this.__wbg_ptr, active, pixel_scale);
     }
     /**
+     * Replace the colour alpha of the elements (0..1; 1 draws them opaque), whatever their model colour has: a room
+     * book colours its rooms the same way in every model. `set_space_transparency` sets it again for the spaces the
+     * model draws opaque.
+     * @param {Uint32Array} handles
+     * @param {number} alpha
+     */
+    set_element_alpha(handles, alpha) {
+        const ptr0 = passArray32ToWasm0(handles, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.viewer_set_element_alpha(this.__wbg_ptr, ptr0, len0, alpha);
+    }
+    /**
      * Walk mode: fade elements - 0 = as they are, 1..9 = tenths of transparency.
      * @param {Uint32Array} handles
      * @param {number} level
@@ -1483,6 +1495,32 @@ export function worker_element_info(source_id, entity_id) {
 }
 
 /**
+ * The accumulated documents, merged as `worker_export_run` merges them, as a CAFM-Connect 3.0 file in ifcXML
+ * (`document.exportCafmConnect`): sites, buildings, storeys and rooms with their bodies, quantities and DIN 277 room
+ * use types. It needs no licence key and carries no evaluation text. `name`: the file name without extension;
+ * `time_stamp`: ISO 8601, from the page's clock; `overrides`: JSON `{ "<room GlobalId>": "<DIN 277 code>" | "" }`, room
+ * use types set by hand ("" or "{}" for none). Returns `{ data: Uint8Array, warnings: string[], entities: number }`
+ * (entities = rooms) and `report`, the op's result as JSON text (`roomList`: one row per room).
+ * @param {string} name
+ * @param {string} time_stamp
+ * @param {string} overrides
+ * @returns {any}
+ */
+export function worker_export_cafm_connect(name, time_stamp, overrides) {
+    const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(time_stamp, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ptr2 = passStringToWasm0(overrides, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len2 = WASM_VECTOR_LEN;
+    const ret = wasm.worker_export_cafm_connect(ptr0, len0, ptr1, len1, ptr2, len2);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return takeFromExternrefTable0(ret[0]);
+}
+
+/**
  * Fails with the reason when the accumulated documents cannot be one IFC file (`Session::check_mergeable`): called
  * before `worker_export_run` when that file is the output, not when GLB or XKT is made from it.
  */
@@ -1547,17 +1585,15 @@ export function worker_export_meshes(name, kind, pack, tree, placement, frame, s
     const len0 = WASM_VECTOR_LEN;
     const ptr1 = passStringToWasm0(kind, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len1 = WASM_VECTOR_LEN;
-    const ptr2 = passArray8ToWasm0(pack, wasm.__wbindgen_malloc);
-    const len2 = WASM_VECTOR_LEN;
-    var ptr3 = isLikeNone(tree) ? 0 : passStringToWasm0(tree, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-    var len3 = WASM_VECTOR_LEN;
-    const ptr4 = passArrayF64ToWasm0(placement, wasm.__wbindgen_malloc);
+    var ptr2 = isLikeNone(tree) ? 0 : passStringToWasm0(tree, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    var len2 = WASM_VECTOR_LEN;
+    const ptr3 = passArrayF64ToWasm0(placement, wasm.__wbindgen_malloc);
+    const len3 = WASM_VECTOR_LEN;
+    const ptr4 = passArrayF64ToWasm0(frame, wasm.__wbindgen_malloc);
     const len4 = WASM_VECTOR_LEN;
-    const ptr5 = passArrayF64ToWasm0(frame, wasm.__wbindgen_malloc);
+    const ptr5 = passArray32ToWasm0(selection, wasm.__wbindgen_malloc);
     const len5 = WASM_VECTOR_LEN;
-    const ptr6 = passArray32ToWasm0(selection, wasm.__wbindgen_malloc);
-    const len6 = WASM_VECTOR_LEN;
-    const ret = wasm.worker_export_meshes(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5, ptr6, len6, selected);
+    const ret = wasm.worker_export_meshes(ptr0, len0, ptr1, len1, pack, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5, selected);
     if (ret[2]) {
         throw takeFromExternrefTable0(ret[1]);
     }
@@ -1753,13 +1789,19 @@ export function worker_load_chunk(chunk) {
  * from before the metadata prune.
  * `for_export`: the scene is made for an export (GLB, XKT, USD) and runs the passthrough needle passes on every mesh, as the
  * CLI does; a view runs them on the first meshes only. `on_snapshot` null: no previews, and none of their re-packs.
+ * `on_piece(Uint8Array)`: for a host that builds its own scene while the engine tessellates. On a file whose finished
+ * scene keeps what the build made (250k records or more: no final clean-up), it gets pieces of the scene as they are
+ * built (IFCP version 2: the v1 layout with a `PieceBase` after the header; instances name meshes and elements by
+ * their index in the whole scene, so they also draw meshes of earlier pieces). When any piece was sent, `packed` is
+ * the last piece (the rest, the evaluation watermark included); otherwise it is the whole scene (v1).
  * @param {Function} on_progress
  * @param {Function | null} [on_snapshot]
  * @param {boolean | null} [for_export]
+ * @param {Function | null} [on_piece]
  * @returns {any}
  */
-export function worker_load_finish(on_progress, on_snapshot, for_export) {
-    const ret = wasm.worker_load_finish(on_progress, isLikeNone(on_snapshot) ? 0 : addToExternrefTable0(on_snapshot), isLikeNone(for_export) ? 0xFFFFFF : for_export ? 1 : 0);
+export function worker_load_finish(on_progress, on_snapshot, for_export, on_piece) {
+    const ret = wasm.worker_load_finish(on_progress, isLikeNone(on_snapshot) ? 0 : addToExternrefTable0(on_snapshot), isLikeNone(for_export) ? 0xFFFFFF : for_export ? 1 : 0, isLikeNone(on_piece) ? 0 : addToExternrefTable0(on_piece));
     if (ret[2]) {
         throw takeFromExternrefTable0(ret[1]);
     }
@@ -3756,17 +3798,17 @@ function __wbg_get_imports() {
             arg0.writeBuffer(arg1, arg2, getArrayU8FromWasm0(arg3, arg4), arg5, arg6);
         }, arguments); },
         __wbindgen_cast_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 474, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 491, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue______true_);
             return ret;
         },
         __wbindgen_cast_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 511, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 528, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue__core_9b3796e30d99ddb7___result__Result_____wasm_bindgen_e5b56900f987f3b9___JsError___true_);
             return ret;
         },
         __wbindgen_cast_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUUncapturedErrorEvent")], shim_idx: 474, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUUncapturedErrorEvent")], shim_idx: 491, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue______true__2);
             return ret;
         },

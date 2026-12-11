@@ -1,13 +1,14 @@
 import {Plugin, SceneModel, math} from "@xeokit/xeokit-sdk";
 
-// Packed scene buffer of the xeoIFC engine ("IFCP" version 1, little endian):
-// header 112 B | mesh spans 36 B | instances 96 B | elements 32 B | vertices (f32 position + normal) | indices (u32, mesh-local)
+// Packed scene buffer of the xeoIFC engine ("IFCP" version 3, little endian):
+// header 112 B | mesh spans 36 B | instances 96 B | elements 32 B | vertices 16 B (f32 position, packed normal) | indices (u32, mesh-local)
 const PACK_MAGIC = 0x50434649;
-const PACK_VERSION = 1;
+const PACK_VERSION = 3;
 const HEADER_WORDS = 112 / 4;
 const SPAN_WORDS = 36 / 4;
 const INSTANCE_WORDS = 96 / 4;
 const ELEMENT_WORDS = 32 / 4;
+const VERTEX_WORDS = 16 / 4; // Position (three floats), then the packed normal
 const FLAG_VISIBLE = 1;
 
 // The "Evaluation version" text the engine adds to every scene; it has no type and passes the type filters
@@ -416,7 +417,7 @@ class XeoIFCLoaderPlugin extends Plugin {
         // make the frame rate draw-call bound. Only the geometries that save the most vertices stay shared.
         const numVerticesOf = (mesh) => {
             const span = spansAt + mesh * SPAN_WORDS;
-            return (mesh + 1 < meshCount ? u32[span + SPAN_WORDS] : vertexFloats / 6) - u32[span];
+            return (mesh + 1 < meshCount ? u32[span + SPAN_WORDS] : vertexFloats / VERTEX_WORDS) - u32[span];
         };
         const instanced = new Uint8Array(meshCount);
         const maxInstanced = params.reuseGeometries === false ? 0 : (params.maxReusedGeometries ?? MAX_REUSED_GEOMETRIES);
@@ -438,10 +439,10 @@ class XeoIFCLoaderPlugin extends Plugin {
         const meshGeometry = (mesh, matrix) => {
             const span = spansAt + mesh * SPAN_WORDS;
             const baseVertex = u32[span];
-            const numVertices = (mesh + 1 < meshCount ? u32[span + SPAN_WORDS] : vertexFloats / 6) - baseVertex;
+            const numVertices = (mesh + 1 < meshCount ? u32[span + SPAN_WORDS] : vertexFloats / VERTEX_WORDS) - baseVertex;
             const positions = new Float32Array(numVertices * 3);
             const m = matrix || math.identityMat4();
-            for (let v = 0, src = verticesAt + baseVertex * 6; v < numVertices; v++, src += 6) {
+            for (let v = 0, src = verticesAt + baseVertex * VERTEX_WORDS; v < numVertices; v++, src += VERTEX_WORDS) {
                 const x = f32[src], y = f32[src + 1], z = f32[src + 2];
                 positions[v * 3] = m[0] * x + m[4] * y + m[8] * z + m[12];
                 positions[v * 3 + 1] = m[1] * x + m[5] * y + m[9] * z + m[13];

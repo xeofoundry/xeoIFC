@@ -1,4 +1,4 @@
-// Edge indices for every mesh of a packed scene buffer ("IFCP" version 1, see XeoIFCLoaderPlugin.js for the layout).
+// Edge indices for every mesh of a packed scene buffer ("IFCP" version 3, see XeoIFCLoaderPlugin.js for the layout).
 //
 // xeokit generates edge indices itself when a mesh comes without them, on the main thread and slowly (string-keyed
 // welding): on a 670 k instance model that was 30 of 45 seconds of scene build. This runs in the worker instead, on
@@ -14,6 +14,7 @@ const HEADER_WORDS = 112 / 4;
 const SPAN_WORDS = 36 / 4;
 const INSTANCE_WORDS = 96 / 4;
 const ELEMENT_WORDS = 32 / 4;
+const VERTEX_WORDS = 16 / 4; // Position (three floats), then the packed normal
 
 const ONE_FACE = 1;
 const SMOOTH = 2;
@@ -62,10 +63,10 @@ export function buildPackEdges(packed) {
 
         const span = spansAt + mesh * SPAN_WORDS;
         const baseVertex = u32[span];
-        const numVertices = (mesh + 1 < meshCount ? u32[span + SPAN_WORDS] : vertexFloats / 6) - baseVertex;
+        const numVertices = (mesh + 1 < meshCount ? u32[span + SPAN_WORDS] : vertexFloats / VERTEX_WORDS) - baseVertex;
         const firstIndex = indicesAt + u32[span + 1];
         const numTriangles = u32[span + 2] / 3;
-        const vertexAt = verticesAt + baseVertex * 6;
+        const vertexAt = verticesAt + baseVertex * VERTEX_WORDS;
 
         // Weld by position: the pack splits vertices wherever normals differ
 
@@ -78,7 +79,7 @@ export function buildPackEdges(packed) {
         }
         vertexTable.fill(-1, 0, vertexMask + 1);
         for (let v = 0; v < numVertices; v++) {
-            const at = vertexAt + v * 6;
+            const at = vertexAt + v * VERTEX_WORDS;
             const x = f32[at], y = f32[at + 1], z = f32[at + 2];
             // "+ 0" folds -0 into 0 so that equal positions hash alike
             let slot = (Math.imul((x + 0) * 1e4 | 0, 73856093) ^ Math.imul((y + 0) * 1e4 | 0, 19349663) ^ Math.imul((z + 0) * 1e4 | 0, 83492791)) & vertexMask;
@@ -89,7 +90,7 @@ export function buildPackEdges(packed) {
                     weld[v] = v;
                     break;
                 }
-                const otherAt = vertexAt + other * 6;
+                const otherAt = vertexAt + other * VERTEX_WORDS;
                 if (f32[otherAt] === x && f32[otherAt + 1] === y && f32[otherAt + 2] === z) {
                     weld[v] = other;
                     break;
@@ -116,7 +117,7 @@ export function buildPackEdges(packed) {
 
         for (let t = 0; t < numTriangles; t++) {
             const ia = u32[firstIndex + t * 3], ib = u32[firstIndex + t * 3 + 1], ic = u32[firstIndex + t * 3 + 2];
-            const a = vertexAt + ia * 6, b = vertexAt + ib * 6, c = vertexAt + ic * 6;
+            const a = vertexAt + ia * VERTEX_WORDS, b = vertexAt + ib * VERTEX_WORDS, c = vertexAt + ic * VERTEX_WORDS;
             const ux = f32[b] - f32[a], uy = f32[b + 1] - f32[a + 1], uz = f32[b + 2] - f32[a + 2];
             const vx = f32[c] - f32[a], vy = f32[c + 1] - f32[a + 1], vz = f32[c + 2] - f32[a + 2];
             const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
