@@ -815,7 +815,7 @@ Copyright (c) 2018-2021 Christopher Dyken
 Link to source: https://github.com/cdyk/rvmparser
 MIT License [https://opensource.org/license/mit]
 
-AVEVA PDMS colour numbers (crates/viewer/wasm-formats/src/rvm.rs)
+AVEVA PDMS colour numbers - RVM material colours (crates/viewer/wasm-formats/src/rvm.rs)
 Link to source: https://docs.cognite.com/cdf/3d/rvm-colors
 No licence: facts, listed for provenance
 

@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:b0d7f8c24652a588 -->
+<!-- Generated file: edit the source in the dev repository. sha256:225ffe25a2f51a73 -->
 # xeoIFC command-line converter
 
 The xeoIFC converter is a native command-line application (Windows AMD64, Linux ARM64, Linux AMD64) for `.ifc` and `.ifczip` files. It
@@ -245,6 +245,7 @@ Every conversion also writes a manifest next to the output file, named after it:
     "modelBoundsMax": [ 9.0415, 9.0, 22.1827 ],
     "generalMessages": [],
     "warnings": [],
+    "elementsMissingGeometry": [],
     "errors": []
 }
 ```
@@ -252,6 +253,11 @@ Every conversion also writes a manifest next to the output file, named after it:
 Paths are written the way they were given on the command line. The `...IncludingReused` counters show the size of the model
 without deduplication; the difference is what the re-use of identical geometry saves. `warnings` and `errors` repeat the messages of
 the conversion, so a calling service does not have to parse the console output.
+
+A warning about missing geometry names up to 20 elements by STEP id, class and GlobalId, for example
+`#50 IfcWall 2O2Fr$t4X7Zf8NOew3FLOH`. `elementsMissingGeometry` lists all of them, one object per element:
+`{"globalId":"2O2Fr$t4X7Zf8NOew3FLOH","id":50,"inputFile":"myModel.ifc","missing":"all","type":"IfcWall"}`.
+`"missing"` is `"all"` for an element that is not in the output, `"part"` for one that lost some of its geometry items.
 
 ## Units and coordinate system
 
@@ -261,6 +267,10 @@ The coordinates of points, lines and triangles in the output are always in metre
 IFC models are z-up, glTF defines y as the up axis. The converter writes the coordinates unchanged (z-up) and adds a root node
 named `Z_UP` with a rotation of 90 degrees around the x axis, so that viewers show the model upright. The rotation can be changed
 with `gltfRootNodeRotationVector` and `gltfRootNodeRotationInDegrees` in the [configuration file](#configuration).
+
+A model that carries map coordinates in the placement of its `IfcSite` is written in map coordinates; a model near its origin
+whose map position is only in its `IfcMapConversion` is written near the origin. With `applyMapConversion` set to `"yes"`,
+the second kind is placed in map coordinates too, as each input of a federated `.glb` always is.
 
 ## Configuration
 
@@ -297,6 +307,7 @@ All settings live in one object named `inputParameters`. Unknown keys are ignore
     "exportOnlyGUIDs": [],
     "includeOrphanedElements": "no",
     "centerModelAtOrigin": "no",
+    "applyMapConversion": "no",
     "ignoreProfileRadius": "no",
     "numPointsPerCircle": 18,
     "gltfRootNodeRotationVector": [ 1, 0, 0 ],
@@ -353,6 +364,9 @@ This violates the IFC standard, but it occurs. By default these elements are not
 | `"insertAtIfcProject"` | Same, attached directly below `IfcProject`. |
 | `"insertAtRoot"` | Same, as a root-level glTF branch without an IFC parent in the metadata. |
 
+An `IfcSpatialZone` that a storey or another spatial element references (`IfcRelReferencedInSpatialStructure`) is part of
+the spatial structure, as IFC attaches zones that way: it is exported below the first element that references it.
+
 ### Geometry options
 
 | Key | Values | Default | Effect |
@@ -369,6 +383,7 @@ This violates the IFC standard, but it occurs. By default these elements are not
 | Key | Values | Default | Effect |
 |---|---|---|---|
 | `centerModelAtOrigin` | `"yes"` / `"no"` | `"no"` | Translate the root node by the negative centre of the model bounding box. |
+| `applyMapConversion` | `"yes"` / `"no"` | `"no"` | Place a model with its `IfcMapConversion` (eastings, northings, height, rotation, scale) in map coordinates, as each input of a federated `.glb` always is. A model without one, or with a geographic CRS, stays as it is. An IFC output keeps its own georeferencing; an `.slpk` is always placed. |
 | `gltfRootNodeRotationVector` | `[x, y, z]` | `[1, 0, 0]` | Axis of the root node rotation, see [coordinate system](#units-and-coordinate-system). |
 | `gltfRootNodeRotationInDegrees` | number | `90` | Angle of the root node rotation. |
 | `deduplicateMaterials` | `1` / `0` | `1` | Re-use an existing material instead of writing one per mesh. |
