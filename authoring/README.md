@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:18c58bd8eecef8f9 -->
+<!-- Generated file: edit the source in the dev repository. sha256:057cb7f46f692976 -->
 # Authoring
 
 [Back to xeoIFC](../README.md#authoring)
@@ -35,15 +35,16 @@ done with a prompt. This one was given to Claude Code (model Fable 5.1) with the
 </a>
 
 Three short follow-ups refined the result: a hallway at the top of the stairs, a staircase window, more detail in kitchen and
-bathroom.
+bathroom. A fourth one (model Fable 5.2) asked for a model that is more detailed, more realistic and structurally feasible: the
+villa got footings, a concrete frame, wall and floor build-ups, rooms and building services.
 
 Click the image for the [live model](https://xeofoundry.github.io/xeoIFC-apps/showcase/villa/) with the picture it was made from and
-an explanation of the script. Claude read the API with `xeoifc describe`, wrote [villa.js](../docs/showcase/villa/villa.js) (about 440
-lines) and ran it; the result is [villa.ifc](../docs/showcase/villa/villa.ifc): IFC4, 312 products, validated without findings,
-generated in less than a second.
+an explanation of the script. Claude read the API with `xeoifc describe`, wrote [villa.js](../docs/showcase/villa/villa.js) (about 970
+lines) and ran it; the result is [villa.ifc](../docs/showcase/villa/villa.ifc): IFC4, 687 products, validated without findings,
+generated in about a second.
 
 ```powershell
-.\xeoifc.exe run villa.js --root .
+.\xeoifc.exe run villa.js --root . --accept-terms
 ```
 
 ```js

@@ -1,8 +1,8 @@
-<!-- Generated file: edit the source in the dev repository. sha256:225ffe25a2f51a73 -->
+<!-- Generated file: edit the source in the dev repository. sha256:20b9f8352ba021bd -->
 # xeoIFC command-line converter
 
 The xeoIFC converter is a native command-line application (Windows AMD64, Linux ARM64, Linux AMD64) for `.ifc` and `.ifczip` files. It
-writes glTF 2.0 output (`.glb`, `.gltf`), xeokit `.xkt`, I3S `.slpk` or a self-contained `.html` viewer, plus metadata (xeokit-style JSON or a
+writes glTF 2.0 output (`.glb`, `.gltf`), xeokit `.xkt`, OpenUSD, VTK, I3S `.slpk` or a self-contained `.html` viewer, plus metadata (xeokit-style JSON or a
 metadata IFC) and a manifest JSON, with cxconverter-compatible configuration and output conventions.
 
 
@@ -62,7 +62,7 @@ Options:
 
 ```text
 -i, --input-path      input .ifc/.ifczip file or directory; repeat for several inputs
--o, --output-path     output .glb, .gltf, .xkt, .slpk or .html path; outer-shape extraction also supports .ifc/.ifczip
+-o, --output-path     output path; the extension selects the format, see Output file types below; outer-shape extraction also supports .ifc/.ifczip
 -m, --metadata-path   metadata output path: .json, or .ifc / .ifczip for a metadata IFC; no separate metadata file when omitted
 --extract-outer-shape extract outer geometry; without -o, write out/{name}.outer.ifc for each input
 -c                    configuration JSON path, see Configuration below
@@ -90,6 +90,8 @@ More documentation:
 | `.glb` | Binary glTF 2.0 in one file. Recommended: smaller and faster to read than `.gltf`. |
 | `.gltf` | The same content as JSON text, plus a `.bin` file with the binary buffers. |
 | `.xkt` | xeokit's native format, written directly (no separate xeokit-convert step). The metadata is embedded. |
+| `.usda`, `.usdc`, `.usdz` | OpenUSD: text layer, binary crate file or zipped package, with names, types and property sets. |
+| `.vtp`, `.vtm` | VTK (ParaView). A `.vtm` writes its pieces into a folder of its name beside it. |
 | `.slpk` | I3S 3D Object scene layer package for ArcGIS, with IFC element attributes and property sets embedded. Global (WGS 84) by default, transformed from the projected CRS the IFC files declare; local in a projected CRS on request. See [Esri ArcGIS export](../esri/README.md). |
 | `.html` | The complete model in one self-contained HTML document with a 3D viewer and a tree view of the project structure. It can be shared and opened in a web browser without a web server and without installing anything. |
 | `.ifc`, `.ifczip` | With outer-shape extraction: the source IFC with reduced geometry, not a metadata-only IFC. See below. |
@@ -383,7 +385,7 @@ the spatial structure, as IFC attaches zones that way: it is exported below the 
 | Key | Values | Default | Effect |
 |---|---|---|---|
 | `centerModelAtOrigin` | `"yes"` / `"no"` | `"no"` | Translate the root node by the negative centre of the model bounding box. |
-| `applyMapConversion` | `"yes"` / `"no"` | `"no"` | Place a model with its `IfcMapConversion` (eastings, northings, height, rotation, scale) in map coordinates, as each input of a federated `.glb` always is. A model without one, or with a geographic CRS, stays as it is. An IFC output keeps its own georeferencing; an `.slpk` is always placed. |
+| `applyMapConversion` | `"yes"` / `"no"`, `true` / `false` | `"no"` | Place a model with its `IfcMapConversion` (eastings, northings, height, rotation, scale) in map coordinates, as each input of a federated `.glb` always is. A model without one, or with a geographic CRS, stays as it is. An IFC output keeps its own georeferencing; an `.slpk` is always placed. |
 | `gltfRootNodeRotationVector` | `[x, y, z]` | `[1, 0, 0]` | Axis of the root node rotation, see [coordinate system](#units-and-coordinate-system). |
 | `gltfRootNodeRotationInDegrees` | number | `90` | Angle of the root node rotation. |
 | `deduplicateMaterials` | `1` / `0` | `1` | Re-use an existing material instead of writing one per mesh. |

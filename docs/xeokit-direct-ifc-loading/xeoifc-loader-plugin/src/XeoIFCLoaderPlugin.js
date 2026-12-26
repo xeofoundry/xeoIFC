@@ -163,8 +163,9 @@ class XeoIFCLoaderPlugin extends Plugin {
      * @param {String} [params.src] URL of the file, as an alternative to ````file```` and ````data````.
      * @param {Blob} [params.file] A File (file input, drag and drop) or Blob.
      * @param {ArrayBuffer} [params.data] The file content.
-     * @param {String[]} [params.includeTypes] Only keep objects with these types.
-     * @param {String[]} [params.excludeTypes] Drop objects with these types.
+     * @param {String[]} [params.includeTypes] Only keep objects with these types, and the spatial structure they are in.
+     * @param {String[]} [params.excludeTypes] Drop objects with these types; what an excluded IfcSpace or storey holds moves
+     * up to its parent.
      * @param {Boolean} [params.globalizeObjectIds=false] Prefix every object ID with the model ID; set it on the geometry loader too.
      * @param {Function} [params.onProgress] Called with ````(phase, done, total)````, phases "read" (in MB) and "parse".
      * @returns {Promise<{metaObjects: {id: String, name: String, type: String, parent: String}[], warnings: String[]}>} xeokit
@@ -185,9 +186,8 @@ class XeoIFCLoaderPlugin extends Plugin {
         const source = params.data || params.file || new URL(params.src, document.baseURI).href;
         return this._request({type: "metadata", source}, [], params.onProgress)
             .then((result) => {
-                const {globalize, typeLoads} = this._filters(params);
-                const {metaObjects, entityIds} = this._metaObjectsFromTree(result.tree, modelId, globalize, typeLoads);
-                this.unloadMetadata(modelId);
+                const {metaObjects, entityIds} = this._metaObjectsFromTree(result.tree, modelId, this._filters(params));
+                this._releaseModel(modelId);
                 const onModelUnloaded = scene.on("modelUnloaded", (id) => {
                     if (id === modelId) {
                         this.unloadMetadata(modelId);
@@ -214,7 +214,6 @@ class XeoIFCLoaderPlugin extends Plugin {
     unloadMetadata(id) {
         const model = this._models[id];
         if (model && model.onModelUnloaded !== undefined) {
-            this.viewer.scene.off(model.onModelUnloaded);
             this._releaseModel(id);
         }
     }
@@ -323,6 +322,9 @@ class XeoIFCLoaderPlugin extends Plugin {
             return;
         }
         delete this._models[modelId];
+        if (model.onModelUnloaded !== undefined) {
+            this.viewer.scene.off(model.onModelUnloaded);
+        }
         this._releaseSource(model.sourceId, model.isStep, model.engineRun);
     }
 
@@ -335,22 +337,21 @@ class XeoIFCLoaderPlugin extends Plugin {
         this._clearWorkerIfUnused();
     }
 
-    // {globalize, typeLoads} of a load / loadMetadata call, with the plugin defaults applied
+    // {globalize, typeLoads, typeExcluded} of a load / loadMetadata call, with the plugin defaults applied
     _filters(params) {
         const typeSet = (types) => types && new Set(types.map((type) => type.toUpperCase())); // "IFCWALL" names IfcWall too
         const includeTypes = typeSet(params.includeTypes || this._includeTypes);
         const excludeTypes = typeSet(params.excludeTypes || this._excludeTypes);
+        const typeExcluded = (type) => !!excludeTypes && excludeTypes.has(String(type).toUpperCase());
         return {
             globalize: (params.globalizeObjectIds !== undefined) ? !!params.globalizeObjectIds : this._globalizeObjectIds,
-            typeLoads: (type) => {
-                const upper = String(type).toUpperCase();
-                return (!includeTypes || includeTypes.has(upper)) && !(excludeTypes && excludeTypes.has(upper));
-            }
+            typeLoads: (type) => (!includeTypes || includeTypes.has(String(type).toUpperCase())) && !typeExcluded(type),
+            typeExcluded
         };
     }
 
     // Object IDs and metadata from the engine's tree JSON
-    _metaObjectsFromTree(tree, modelId, globalize, typeLoads) {
+    _metaObjectsFromTree(tree, modelId, {globalize, typeLoads, typeExcluded}) {
         const metaObjects = [];
         const objectIds = {}; // entity id -> object ID
         const types = {}; // entity id -> type
@@ -362,6 +363,12 @@ class XeoIFCLoaderPlugin extends Plugin {
             const isLeaf = !item.children && !item.elements;
             types[item.entity_id] = item.type;
             if (isLeaf && !typeLoads(item.type)) {
+                return;
+            }
+            // A spatial node is in the tree for what it holds: an include list keeps it, an exclude list that names it
+            // hands its contents to its parent
+            if (!isLeaf && typeExcluded(item.type)) {
+                [...(item.children || []), ...(item.elements || [])].forEach(child => visit(child, parent));
                 return;
             }
             // object_id: the <GlobalId>_<n> name the xeoIFC converter gives a repeated GlobalId in its XKT / GLB output
@@ -382,7 +389,8 @@ class XeoIFCLoaderPlugin extends Plugin {
     async _buildModel(sceneModel, params, result, engineRun) {
 
         const modelId = sceneModel.id;
-        const {globalize, typeLoads} = this._filters(params);
+        const filters = this._filters(params);
+        const {typeLoads} = filters;
 
         const packed = result.packed;
         const u32 = new Uint32Array(packed);
@@ -404,7 +412,7 @@ class XeoIFCLoaderPlugin extends Plugin {
         const verticesAt = elementsAt + elementCount * ELEMENT_WORDS;
         const indicesAt = verticesAt + vertexFloats;
 
-        const {metaObjects, objectIds, types, entityIds, objectId} = this._metaObjectsFromTree(result.tree, modelId, globalize, typeLoads);
+        const {metaObjects, objectIds, types, entityIds, objectId} = this._metaObjectsFromTree(result.tree, modelId, filters);
 
         // A mesh that is instanced more than once becomes a shared geometry, the others are batched
 
@@ -533,6 +541,7 @@ class XeoIFCLoaderPlugin extends Plugin {
 
         this.viewer.metaScene.createMetaModel(modelId, {metaObjects});
 
+        this._releaseModel(modelId); // The file of a loadMetadata() with this ID
         this._models[modelId] = {sourceId: result.sourceId, isStep: result.isStep, entityIds, engineRun};
         sceneModel.once("destroyed", () => {
             this._releaseModel(modelId);

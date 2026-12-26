@@ -1,4 +1,4 @@
-<!-- Generated file: edit the source in the dev repository. sha256:74e13f7bfa86700b -->
+<!-- Generated file: edit the source in the dev repository. sha256:64a7fe9233be6bbc -->
 # Esri ArcGIS export (I3S / SLPK)
 
 [Back to xeoIFC](../README.md#esri-arcgis-export)
@@ -61,7 +61,7 @@ national CRS, or when the IFC files declare a CRS that xeoIFC cannot transform (
 CRS needs no transformation.
 
 The heights are written as they are; no vertical datum transformation is done. A global layer declares them as EGM96
-heights (EPSG:5773), a local layer as the vertical CRS the IFC files declare. `i3sVcsWkid` overrides both, for example
+heights (EPSG:5773), a local layer as the vertical CRS the IFC files declare, by a datum or by a compound code. `i3sVcsWkid` overrides both, for example
 5728 for LN02.
 
 ## Where the position comes from
@@ -105,7 +105,7 @@ IFC files that declare no CRS:
 - Without either, the layer is placed from the first IfcSite with `RefLatitude` and `RefLongitude`: the model origin at
   that position and `RefElevation`, turned by `TrueNorth`. A global layer takes the model as it is, in the
   east-north-up frame at that position. A local layer is placed in LV95 (EPSG:2056, approximate formulas, about 1 m) for
-  a position in Switzerland, else in the WGS 84 UTM zone of the position. Latitude and longitude given only to whole
+  a position in a box around Switzerland, else in the WGS 84 UTM zone of the position. Latitude and longitude given only to whole
   arc-minutes place the layer to about 1 km. A model with most of its elements more than 50 km from its origin, close
   together for that distance and with at most two between 1 km and half that distance from the origin, is refused:
   those are probably map coordinates, and `i3sWkid` must name their CRS.
@@ -175,7 +175,7 @@ All keys go under `inputParameters`:
 | `i3sMaxPropertyFields` | `250` | The number of typed property fields, 0 to 1000; the other properties go to `OtherProperties`. |
 | `i3sPropertySets` | `["*"]` | The property sets to include, by name: globs with `*` and `?`, not case sensitive. |
 | `i3sExcludePropertySets` | `[]` | The property sets to leave out (globs). |
-| `i3sOtherProperties` | `"yes"` | `"no"` drops the properties beyond the field limit instead of writing `OtherProperties`. |
+| `i3sOtherProperties` | `"yes"` | `"no"` (or `false`) drops the properties beyond the field limit instead of writing `OtherProperties`. |
 
 An `i3sOutputWkid` that is none of these is ignored with a warning. Example: only the standard property sets and
 quantities, in at most 100 fields:
@@ -334,6 +334,7 @@ and *Layer EPSG code* for `i3sOutputWkid`; the notes of an export that succeeded
 | Warning: `... km from the model origin ...: if that is the position of the model, they are probably map coordinates` | No CRS is declared and the coordinates lie 10 to 50 km from the origin the layer is placed at. If they are map coordinates, name their CRS with `i3sWkid`. |
 | Warning: `the inputs have different IfcMapConversions, set aside ...` | `i3sIgnoreDeclaredCrs` set the declarations aside and one IfcSite position now places files whose map conversions differed. Set `i3sWkid` to keep their relative positions. |
 | Warning: `EPSG:... is not in the EPSG database, so its unit is not known` | A local layer in a company or custom code. The coordinates are written in metres: check that the CRS is in metres. |
+| Warning: `... triangles of ... lie outside the range of its CRS and are left out` | A few vertices are so far away that they have no position in the CRS, a defect of the model. The message names the first element, and up to 10 elements that are missing whole: check them. |
 | Warning: `no vertical datum declared` | A local layer without a vertical CRS: set `i3sVcsWkid`. |
 
 A layer that does not show in a scene is usually a local layer in a scene with another CRS: export it global, or open a

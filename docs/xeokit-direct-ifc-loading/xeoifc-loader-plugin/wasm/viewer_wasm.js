@@ -881,6 +881,14 @@ export class Viewer {
         wasm.viewer_set_background_color(this.__wbg_ptr, r, g, b);
     }
     /**
+     * The look of the web viewer: a gradient of the background colour with a ground grid (`grid`), else the plain
+     * background colour; selected elements are filled with magenta either way.
+     * @param {boolean} grid
+     */
+    set_bright_space(grid) {
+        wasm.viewer_set_bright_space(this.__wbg_ptr, grid);
+    }
+    /**
      * Apply a `camera_state` snapshot; `false` when rejected.
      * @param {Float32Array} state
      * @returns {boolean}
@@ -965,6 +973,19 @@ export class Viewer {
         const ptr1 = passArrayF32ToWasm0(values, wasm.__wbindgen_malloc);
         const len1 = WASM_VECTOR_LEN;
         wasm.viewer_set_element_tilted_offsets(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+    }
+    /**
+     * `set_element_tilted_offsets` with the pivots in the space of `camera_state`: `element_bounds` less `base_center`,
+     * subtracted in f64. An f32 holds map coordinates to a metre or so only.
+     * @param {Uint32Array} handles
+     * @param {Float32Array} values
+     */
+    set_element_tilted_offsets_rebased(handles, values) {
+        const ptr0 = passArray32ToWasm0(handles, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArrayF32ToWasm0(values, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        wasm.viewer_set_element_tilted_offsets_rebased(this.__wbg_ptr, ptr0, len0, ptr1, len1);
     }
     /**
      * World-space (metres, not rebased) bounds of each handle's element as they are displayed, JSON
@@ -1791,9 +1812,9 @@ export function worker_load_chunk(chunk) {
  * CLI does; a view runs them on the first meshes only. `on_snapshot` null: no previews, and none of their re-packs.
  * `on_piece(Uint8Array)`: for a host that builds its own scene while the engine tessellates. On a file whose finished
  * scene keeps what the build made (250k records or more: no final clean-up), it gets pieces of the scene as they are
- * built (IFCP version 2: the v1 layout with a `PieceBase` after the header; instances name meshes and elements by
+ * built (IFCP version 4: the v3 layout with a `PieceBase` after the header; instances name meshes and elements by
  * their index in the whole scene, so they also draw meshes of earlier pieces). When any piece was sent, `packed` is
- * the last piece (the rest, the evaluation watermark included); otherwise it is the whole scene (v1).
+ * the last piece (the rest, the evaluation watermark included); otherwise it is the whole scene (v3).
  * @param {Function} on_progress
  * @param {Function | null} [on_snapshot]
  * @param {boolean | null} [for_export]
@@ -2646,6 +2667,10 @@ function __wbg_get_imports() {
             const ret = arg0.getBindGroupLayout(arg1 >>> 0);
             return ret;
         },
+        __wbg_getBindGroupLayout_fb57edd4e8a62514: function(arg0, arg1) {
+            const ret = arg0.getBindGroupLayout(arg1 >>> 0);
+            return ret;
+        },
         __wbg_getContext_e79ddf6a9cb3cc76: function() { return handleError(function (arg0, arg1, arg2) {
             const ret = arg0.getContext(getStringFromWasm0(arg1, arg2));
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
@@ -2719,6 +2744,16 @@ function __wbg_get_imports() {
             let result;
             try {
                 result = arg0 instanceof GPUCanvasContext;
+            } catch (_) {
+                result = false;
+            }
+            const ret = result;
+            return ret;
+        },
+        __wbg_instanceof_GpuDeviceLostInfo_c0ebce29b32e81e8: function(arg0) {
+            let result;
+            try {
+                result = arg0 instanceof GPUDeviceLostInfo;
             } catch (_) {
                 result = false;
             }
@@ -2826,6 +2861,10 @@ function __wbg_get_imports() {
         },
         __wbg_log_d267660666346fb3: function(arg0) {
             console.log(arg0);
+        },
+        __wbg_lost_7b1065bddc80e8ac: function(arg0) {
+            const ret = arg0.lost;
+            return ret;
         },
         __wbg_mapAsync_bb0029907dd91181: function(arg0, arg1, arg2, arg3) {
             const ret = arg0.mapAsync(arg1 >>> 0, arg2, arg3);
@@ -2942,6 +2981,13 @@ function __wbg_get_imports() {
         __wbg_maxVertexBuffers_9c61c5fd286ebcc6: function(arg0) {
             const ret = arg0.maxVertexBuffers;
             return ret;
+        },
+        __wbg_message_09714b1dbee17e65: function(arg0, arg1) {
+            const ret = arg1.message;
+            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len1 = WASM_VECTOR_LEN;
+            getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
         },
         __wbg_message_6769962f0009c864: function(arg0, arg1) {
             const ret = arg1.message;
@@ -3110,6 +3156,10 @@ function __wbg_get_imports() {
         __wbg_random_039a7d5d06e0d333: function() {
             const ret = Math.random();
             return ret;
+        },
+        __wbg_reason_21c585c1cbc2cc8f: function(arg0) {
+            const ret = arg0.reason;
+            return (__wbindgen_enum_GpuDeviceLostReason.indexOf(ret) + 1 || 3) - 1;
         },
         __wbg_requestAdapter_9ff5c9d1ff271165: function(arg0, arg1) {
             const ret = arg0.requestAdapter(arg1);
@@ -3772,6 +3822,10 @@ function __wbg_get_imports() {
             const ret = arg0.then(arg1);
             return ret;
         },
+        __wbg_then_e0960b859f3ff223: function(arg0, arg1) {
+            const ret = arg0.then(arg1);
+            return ret;
+        },
         __wbg_unmap_8f06698a75b8331a: function(arg0) {
             arg0.unmap();
         },
@@ -3798,17 +3852,17 @@ function __wbg_get_imports() {
             arg0.writeBuffer(arg1, arg2, getArrayU8FromWasm0(arg3, arg4), arg5, arg6);
         }, arguments); },
         __wbindgen_cast_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 491, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 510, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue______true_);
             return ret;
         },
         __wbindgen_cast_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 528, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 547, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue__core_9b3796e30d99ddb7___result__Result_____wasm_bindgen_e5b56900f987f3b9___JsError___true_);
             return ret;
         },
         __wbindgen_cast_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUUncapturedErrorEvent")], shim_idx: 491, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUUncapturedErrorEvent")], shim_idx: 510, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_e5b56900f987f3b9___convert__closures_____invoke___wasm_bindgen_e5b56900f987f3b9___JsValue______true__2);
             return ret;
         },
@@ -3882,6 +3936,9 @@ const __wbindgen_enum_GpuCompareFunction = ["never", "less", "equal", "less-equa
 
 
 const __wbindgen_enum_GpuCullMode = ["none", "front", "back"];
+
+
+const __wbindgen_enum_GpuDeviceLostReason = ["unknown", "destroyed"];
 
 
 const __wbindgen_enum_GpuErrorFilter = ["validation", "out-of-memory", "internal"];
